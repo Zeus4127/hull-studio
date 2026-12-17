@@ -1,0 +1,687 @@
+/* Studio Hull owner console kit fix r1 (15 Dec): one tile style, warm stone page, even card rows, phone list cells */
+:root{--bg:#E6DDD0;--line:#D3C8B8}
+body{background:var(--bg)}
+/* number tiles: one treatment everywhere: light card, coloured edge, label, number, meaning */
+.kpi:not(.hot),.ai-n{background:var(--card)!important;border:1px solid var(--line)!important;border-left:6px solid var(--navy2)!important;color:var(--ink)!important;backdrop-filter:none!important}
+.kpi:not(.hot) small,.kpi:not(.hot) dt,.ai-n small{color:var(--muted)!important}
+.kpi:not(.hot) b,.kpi:not(.hot) dd,.ai-n strong{color:var(--navy)!important}
+.kpi:not(.hot) span,.ai-n span{color:var(--muted)!important}
+.kpi:not(.hot) .ki{border-color:var(--line)!important;color:var(--navy2)!important}
+.ai-n{display:block!important;padding:12px 16px!important}
+.ai-n > span{display:flex;flex-direction:column}
+.ai-n small{order:0;min-height:0!important}.ai-n strong{display:block;font-size:30px!important;margin:2px 0}
+/* Today: cards in even rows (3 then 2), no ragged column ends */
+.ai-cols{columns:auto!important;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
+.ai-cols > .card{margin:0!important;grid-column:span 2;display:flex!important;flex-direction:column}
+.ai-cols > .card:nth-child(4),.ai-cols > .card:nth-child(5){grid-column:span 3}
+.ai-cols > .card > .more-link{margin-top:auto;padding-top:8px}
+@media(max-width:1200px){.ai-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ai-cols > .card,.ai-cols > .card:nth-child(4),.ai-cols > .card:nth-child(5){grid-column:span 1}}
+@media(max-width:899px){.ai-cols{grid-template-columns:minmax(0,1fr)}}
+/* phone lists: label as a small caption, not "Label: value" */
+@media(max-width:899px){table.tb td[data-label]:not(:first-child)::before{display:block;font-size:12.5px!important;text-transform:uppercase;letter-spacing:.05em;font-weight:800;color:var(--muted)}}
+.ai-cols svg.ch{max-width:440px;width:100%;height:auto}
+@media(max-width:1200px){.ai-cols > .card.md-hide{display:none!important}}
+@media(max-width:899px){.ai-cols > .card.ph-hide{display:none!important}.ai-nums{gap:8px}.ai-n{padding:10px 12px!important}.ai-n strong{font-size:24px!important}}
+/* Mega: true Mega orange for "needs you", with navy text so it stays readable */
+.kpi.hot{background:var(--orange)!important;border-color:var(--orange)!important}.kpi.hot small,.kpi.hot b,.kpi.hot span,.kpi.hot dt,.kpi.hot dd{color:#1F4A4F!important}.kpi.hot .ki{border-color:#1F4A4F!important;color:#1F4A4F!important}
+.ai-it.bad .ai-ic{background:var(--orange)!important;color:#1F4A4F!important}
+/* r8: 4 cards under the inbox sit 2 by 2, never 3 plus 1 */
+@media (min-width:1201px){.ai-cols:has(> .card:nth-child(4):last-child) > .card{grid-column:span 3}}
+/* r8: sidebar in Mega brand navy #1F4A4F (deep #17302F reads as near-black) */
+aside{background-color:#1F4A4F!important;background-image:linear-gradient(180deg,#1F4A4F 0%,#1F4A4F 100%)!important}
+/* ===== r9: each page gets its own best-fit top ===== */
+/* Enquiries: stage board */
+.sboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0}
+.sb-col{display:flex;flex-direction:column;gap:2px;border-left:5px solid #2F6A70!important;padding:14px 16px}
+.sb-col.hot{border-left-color:#6B1E22!important}
+.sb-h{font:800 13px/1.2 var(--fb);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.sb-n{font:800 38px/1.05 var(--fd);color:#1F4A4F}
+.sb-f{margin:4px 0 0;font-size:15px;line-height:1.35}
+.sb-f b{display:block;color:var(--ink)}
+.sb-f span{display:block;color:var(--muted);font-size:14px}
+.sb-note{margin:8px 2px 16px;color:var(--muted);font-size:14px}
+@media(max-width:599px){
+  .sboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sb-col{padding:10px 12px}
+  .sb-n{font-size:30px}
+}
+.tenders{margin-top:14px}
+.tn-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.tn-key{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:899px){.tn-g{grid-template-columns:minmax(0,1fr)}.tn-key{display:none}}
+/* Enquiries + Safety at 1201+: columns end level */
+@media(min-width:1201px){
+  main[data-page=enquiries] .g21.t1{align-items:stretch!important}
+  main[data-page=enquiries] .g21.t1 > .stack{display:flex!important;flex-direction:column;gap:14px}
+  main[data-page=enquiries] .g21.t1 > .stack > .card:last-child{flex:1 1 auto}
+  main[data-page=safety] .g21.t1{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-areas:"perm due" "rep chart";align-items:stretch!important;gap:16px}
+  main[data-page=safety] .g21.t1 > .stack{display:contents!important}
+  main[data-page=safety] .sf-perm{grid-area:perm}
+  main[data-page=safety] .sf-due{grid-area:due}
+  main[data-page=safety] .sf-rep{grid-area:rep}
+  main[data-page=safety] .sf-chart{grid-area:chart;display:flex;flex-direction:column}
+  main[data-page=safety] .sf-chart svg.ch{margin:auto 0}
+  /* reports read as a two-column list here so the row ends level with the chart */
+  main[data-page=safety] .sf-rep table.tb thead{display:none}
+  main[data-page=safety] .sf-rep table.tb{display:block}
+  main[data-page=safety] .sf-rep table.tb tbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+  main[data-page=safety] .sf-rep table.tb tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  main[data-page=safety] .sf-rep table.tb tbody tr:nth-last-child(-n+2){border-bottom:0}
+  main[data-page=safety] .sf-rep table.tb tbody td{display:block;padding:0;border:0}
+  main[data-page=safety] .sf-rep table.tb tbody td:first-child{flex:1 1 100%}
+}
+/* action buttons: an even grid, never 2 + 1 */
+.btn-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn-row .bt{justify-content:center;text-align:center;white-space:normal;min-height:44px;padding:6px 8px;line-height:1.2}
+@media(max-width:480px){.btn-row{grid-template-columns:minmax(0,1fr)}}
+/* Safety: 7-day expiry strip */
+.xt{margin:0 0 16px}
+.xt-days{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.xt-d{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:var(--r2);background:#FAF5EA;border:1px solid var(--line);border-top:5px solid #2F6A70;min-width:0}
+.xt-d.zero{background:#EBE0CC;border-top-color:#D9C8AA}
+.xt-d.now{background:#6B1E22;border-color:#6B1E22;border-top-color:#541519}
+.xt-d .xt-w{font:800 13px/1.2 var(--fb);letter-spacing:.06em;text-transform:uppercase;color:#5C5046}
+.xt-d .xt-dt{font-size:14px;color:#5C5046}
+.xt-d b{font:800 30px/1.1 var(--fd);color:#1F4A4F;margin:2px 0}
+.xt-d .xt-what{font-size:14px;line-height:1.3;color:#1A2133}
+.xt-d.zero .xt-what{color:#5C5046}
+.xt-d.now .xt-w,.xt-d.now .xt-dt,.xt-d.now b,.xt-d.now .xt-what{color:#1F4A4F}
+.xt-od{margin:10px 0 0;color:var(--muted);font-size:14px}
+.xt-urg{display:flex;align-items:center;gap:12px 16px;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.xt-urg p{margin:0;flex:1;min-width:0;font-size:15.5px}
+.xt-urg .bt{min-height:44px;flex:none}
+@media(max-width:899px){
+  .xt-days{gap:4px}
+  .xt-d{padding:6px 2px;align-items:center;text-align:center;border-top-width:4px}
+  .xt-d .xt-w{font-size:12.5px;letter-spacing:0}
+  .xt-d .xt-dt{font-size:13px}
+  .xt-d b{font-size:22px}
+  .xt-d .xt-what{display:none}
+  .xt-d.now .xt-w{font-size:12px}
+}
+@media(max-width:480px){.xt-urg{gap:10px}.xt-urg p{font-size:15px}}
+.cd{white-space:nowrap}
+@media(max-width:899px){.xt-d .xt-w{text-transform:none;font-size:13px}.xt-d.now .xt-w{font-size:13px}.xt-d.now .xt-dt{display:none}}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=safety] .sf-rep table.tb thead{display:none}
+  main[data-page=safety] .sf-rep table.tb{display:block}
+  main[data-page=safety] .sf-rep table.tb tbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}
+  main[data-page=safety] .sf-rep table.tb tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  main[data-page=safety] .sf-rep table.tb tbody tr:nth-last-child(-n+2){border-bottom:0}
+  main[data-page=safety] .sf-rep table.tb tbody td{display:block;padding:0;border:0}
+  main[data-page=safety] .sf-rep table.tb tbody td:first-child{flex:1 1 100%}
+}
+/* Jobs: table leads, fixed column widths at 1201+ */
+.jsum{margin:-2px 0 10px;font-size:15.5px;color:var(--ink)}
+@media(min-width:1201px){
+  main[data-page=jobs] table.jtb{table-layout:fixed;width:100%}
+  main[data-page=jobs] table.jtb th:nth-child(1){width:38%}
+  main[data-page=jobs] table.jtb th:nth-child(2){width:10%}
+  main[data-page=jobs] table.jtb th:nth-child(3){width:19%}
+  main[data-page=jobs] table.jtb th:nth-child(4){width:14%}
+  main[data-page=jobs] table.jtb th:nth-child(5){width:19%}
+  main[data-page=jobs] table.jtb td[data-label=Next]{min-width:0}
+}
+main[data-page=jobs] .jt{margin:0 0 16px}
+.fl-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 4px;font-size:14px;color:var(--muted)}
+.fl-key span{display:inline-flex;align-items:center;gap:6px}
+.fl-key i.k{display:inline-block;width:18px;height:6px;border-radius:4px;background:#2F6A70}
+.fl-key i.k.ok{background:#3C6B4F}
+@media(max-width:899px){.fl-key{display:none}}
+@media(max-width:480px){
+  main[data-page=jobs] .ai-inbox .ai-it{grid-template-columns:minmax(0,1fr)}
+  main[data-page=jobs] .ai-inbox .ai-it .ai-go{grid-column:auto;justify-self:stretch;justify-content:center;width:100%}
+}
+/* Today: numbers on one line even when labels wrap; no lone card at 900-1200 */
+@media(max-width:1100px){.ai-n small{min-height:2.4em}.ai-n{display:flex!important;flex-direction:column;align-items:flex-start}.ai-n > span{flex:1 1 auto}}
+@media(min-width:900px) and (max-width:1200px){.ai-cols > .card:first-child{grid-row:span 2}.ai-cols{align-items:stretch}}
+/* phone top bar: Mega mark */
+@media(max-width:899px){.top .tbrand{display:flex!important;align-items:center;flex:none;margin:0;min-height:44px;min-width:44px}.top .tbrand img{width:44px;height:25px}}
+@media(min-width:900px) and (max-width:1200px){main[data-page=safety] .sf-perm table.tb th:nth-child(1){width:37%}main[data-page=safety] .sf-perm table.tb th:nth-child(2){width:23%}main[data-page=safety] .xt-d{padding:8px 10px}}
+@media(max-width:480px){
+  main[data-page=jobs] table.tb tbody tr{padding:6px 2px!important}
+  main[data-page=jobs] .ai-inbox .ai-it{gap:8px;padding:10px 2px}
+  main[data-page=jobs] .ai-inbox .ai-it .ai-go{min-height:44px;padding:6px 16px}
+}
+@media(min-width:1201px){
+  main[data-page=jobs] .g21.jtop{align-items:stretch}
+  main[data-page=jobs] .g21.jtop > .stack{display:flex;flex-direction:column;gap:14px}
+  main[data-page=jobs] .g21.jtop > .stack > .card:last-child{flex:1 1 auto}
+}
+/* Today hero: the photo is the element's own background; the shade sits on a layer above it (same as the page bands) */
+main .ai-hero{background-image:var(--heroimg)!important}
+main .ai-hero::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(90deg,rgba(23,48,47,.93) 0%,rgba(23,48,47,.6) 36%,rgba(23,48,47,0) 68%)}
+main .ai-hero > .hero-t{z-index:2}
+@media(max-width:899px){main .ai-hero::before{background:linear-gradient(180deg,rgba(23,48,47,.15) 0%,rgba(23,48,47,.9) 100%)}}
+main .ai-hero::before{display:block!important}
+/* tap targets: 44 px everywhere */
+main td.acts .bt,main .bt{min-height:44px}
+.more-link a{display:inline-flex;align-items:center;min-height:44px}
+.feed li a{display:inline-flex;align-items:center;min-height:44px}
+.feed li{padding:0!important;align-items:center!important}
+.feed li .dot{margin-top:0!important}
+@media(min-width:1201px){.ai-cols > .card .ai-q li{padding:11px 0}}
+
+/* ===== r10 (15 Dec): one story in the numbers, nothing dropped at 1000 or 390, layout fixes ===== */
+/* --- fold-away cards: open on big screens (no button), Show / Hide on small ones --- */
+.fold > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary h2{flex:1 1 0;min-width:0;margin:0}
+.fold:not([open]) > summary h2 small{display:none}
+.fold .fs-pv{flex:1 1 100%;order:3;margin:0;color:var(--muted);font-size:15px;line-height:1.35}
+.fold[open] .fs-pv{display:none}
+.fs-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #2F6A70;border-radius:999px;background:#FAF5EA;color:#1F4A4F;font:700 15px/1 var(--fb);flex:none}
+.fs-btn::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.fold[open] > summary .fs-btn::after{transform:translateY(2px) rotate(-135deg)}
+.fs-btn .o,.fold[open] > summary .fs-btn .c{display:none}
+.fold[open] > summary .fs-btn .o{display:inline}
+.fold.pinned > summary{cursor:default}
+.fold.pinned > summary .fs-btn{display:none}
+.fold[open] > summary{margin:0 0 12px}
+.fold.pinned > summary h2{flex:1 1 100%}
+.fold-card{display:flex;flex-direction:column}
+/* --- Today: "See all 16" --- */
+.more16{margin:10px 0 0}
+.more16 > summary{display:block}
+.fs-btn.wide{width:100%;border-radius:var(--r2)}
+.all16{list-style:none;margin:8px 0 0;padding:0}
+.all16 li a{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 2px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.all16 .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none;background:#2F6A70}
+.all16 .dot.bad{background:#6B1E22}
+.all16 b{display:block;font-weight:700;font-size:15.5px}
+.all16 small{display:block;color:var(--muted);font-size:14px}
+@media(min-width:900px){.all16{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px}.more16 .fs-btn.wide{width:auto;padding:0 22px}}
+b.late,.late{color:#541519}
+.ai-it b .pill{margin-left:4px;vertical-align:2px}
+/* --- horizontal bar lists (sector, state, source) --- */
+.hb{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.hb li{display:grid;grid-template-columns:minmax(0,12em) minmax(48px,1fr) auto;align-items:center;gap:4px 12px;font-size:15px}
+.hb-l{font-weight:650;color:var(--ink);line-height:1.25}
+.hb-l small{display:block;font-weight:500;color:var(--muted);font-size:13.5px}
+.hb-t{display:block;height:12px;border-radius:7px;background:#E4E1DA}
+.hb-t i{display:block;height:100%;border-radius:7px;background:#2F6A70}
+.hb-t i.hot{background:#541519}
+.hb b{font:800 15.5px/1 var(--fd);color:#1F4A4F;min-width:3.4em;text-align:right}
+.ch-cap{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.35}
+.ai-cols svg.ch{max-width:none;width:100%;height:auto;max-height:260px}
+/* Today grid: 2 by 2 at 900-1200 too (Biggest jobs no longer spans two rows) */
+@media(min-width:900px) and (max-width:1200px){.ai-cols > .card:first-child{grid-row:auto}}
+/* Today phone: shorter photo, inbox rows read title + button on one line, text full width below */
+@media(max-width:899px){
+  main[data-page=today] .ai-hero .hero-l{margin:0}
+  main[data-page=today] .ai-inbox .ai-it{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t g" "d d";row-gap:4px;align-items:center;padding:8px 0 8px 12px}
+  main[data-page=today] .ai-inbox .ai-it > div{display:contents}
+  main[data-page=today] .ai-inbox .ai-it > div > b{grid-area:t;line-height:1.3}
+  main[data-page=today] .ai-inbox .ai-it > div > span{grid-area:d;padding-right:10px;font-size:15px;line-height:1.35}
+  main[data-page=today] .ai-inbox .ai-it .ai-go{grid-area:g;align-self:start}
+  main[data-page=today] .ai-cols{gap:12px}
+  main[data-page=today] .ai-cols > .card{padding-top:12px;padding-bottom:12px}
+  .hb li{grid-template-columns:minmax(0,9.5em) minmax(40px,1fr) auto;gap:2px 10px}
+}
+/* --- Enquiries --- */
+.lf-who{margin:0}
+.lf-who small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.sb-f b .pill{margin-left:2px;vertical-align:1px;font-size:13px}
+.btn-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.btn-row .bt{white-space:nowrap!important;padding:6px 10px}
+.btn-row .bt.pr{grid-column:1/-1}
+@media(min-width:900px) and (max-width:1200px){.btn-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}.btn-row .bt.pr{grid-column:auto}}
+@media(max-width:480px){.btn-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}.btn-row .bt{font-size:15px;padding:6px 6px}}
+.wf{display:flex;flex-direction:column}
+.wf .hb{flex:1 1 auto;align-content:space-evenly}
+.wf-7{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.stg.tn-st{gap:10px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stg.tn-st span{overflow-wrap:normal;word-break:normal;font-size:14.5px;color:var(--ink)}
+.stg.tn-st span em{display:block;font-style:normal;color:var(--muted);font-size:14px}
+.stg.tn-st span.ok{border-top-color:#3C6B4F}
+@media(min-width:900px) and (max-width:1200px){.tn-g{grid-template-columns:minmax(0,1fr)!important}.tn-key{display:block}}
+@media(max-width:899px){
+  main[data-page=enquiries] .stg.tn-st{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px;margin:0 0 8px}
+  main[data-page=enquiries] .sb-col{padding:8px 12px}
+  main[data-page=enquiries] .sb-note{margin:6px 2px 12px}
+}
+/* Enquiries photo: the electrician sits at the right, the words on the dark navy at the left */
+main[data-page=enquiries] .vh{background-color:#17302F!important;background-repeat:no-repeat!important;background-size:560px auto!important;background-position:right 36%!important}
+main[data-page=enquiries] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 560px),#17302F00 calc(100% - 470px))!important}
+@media(min-width:1201px){main[data-page=enquiries] .vh p{max-width:calc(100% - 560px)}main[data-page=enquiries] .vh{min-height:150px}}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=enquiries] .vh{background-size:420px auto!important;background-position:right 34%!important}
+  main[data-page=enquiries] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 420px),#17302F00 calc(100% - 350px))!important}
+  main[data-page=enquiries] .vh p{max-width:calc(100% - 420px)}
+}
+@media(max-width:899px){
+  main[data-page=enquiries] .vh{background-size:200% auto!important;background-position:right 42%!important}
+  main[data-page=enquiries] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302FE0 55%,#17302F80 100%)!important}
+}
+/* --- Jobs --- */
+main[data-page=jobs] .vh{background-position:center 55%}
+.jmore{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:12px 0 0;padding:0 20px;width:100%;border:1px solid #2F6A70!important;background:#FAF5EA!important;color:#1F4A4F!important;font-weight:700;border-radius:var(--r2);cursor:pointer}
+.jmore .o,.jmore[aria-expanded=true] .c{display:none}
+.jmore[aria-expanded=true] .o{display:inline}
+.jkey{margin:8px 0 0;color:var(--muted);font-size:14px}
+main[data-page=jobs] table.tb td small.over{color:#541519;font-weight:700}
+@media(min-width:1201px){.jmore{display:none}}
+@media(max-width:1200px){html:not(.q-on) #jobtb:not(.all) tr.more-row{display:none!important}}
+main[data-page=jobs] table.tb td.jp small{white-space:nowrap}
+/* 900-1200: job cards on a fixed row grid, so value, progress and next step line up across each pair */
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=jobs] table.tb tbody{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;row-gap:0}
+  main[data-page=jobs] table.tb tbody tr{display:grid!important;grid-row:span 4;grid-template-rows:subgrid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:12px 0!important;border-bottom:1px solid var(--line)!important}
+  main[data-page=jobs] table.tb tbody tr td{display:block!important;padding:0!important;border:0!important}
+  main[data-page=jobs] table.tb tbody tr td:first-child{grid-column:1/-1;grid-row:1;align-self:start}
+  main[data-page=jobs] table.tb tbody tr td.jv{grid-column:1;grid-row:2}
+  main[data-page=jobs] table.tb tbody tr td.js{grid-column:2;grid-row:2;justify-self:start}
+  main[data-page=jobs] table.tb tbody tr td.jp{grid-column:1/-1;grid-row:3;display:flex!important;align-items:center;gap:10px}
+  main[data-page=jobs] table.tb tbody tr td.jp .pb{display:block;width:120px;margin:0;flex:none}
+  main[data-page=jobs] table.tb tbody tr td.jn{grid-column:1/-1;grid-row:4;align-self:start;color:var(--ink)}
+  main[data-page=jobs] table.tb tbody tr:nth-last-child(-n+2){border-bottom:1px solid var(--line)!important}
+}
+/* phone: name, then value + status + built/spent, then next step */
+@media(max-width:899px){
+  main[data-page=jobs] table.tb tbody tr td.jv{order:1}
+  main[data-page=jobs] table.tb tbody tr td.js{order:2}
+  main[data-page=jobs] table.tb tbody tr td.jp{order:3;display:block!important;font-size:14.5px}
+  main[data-page=jobs] table.tb tbody tr td.jn{order:4;flex:1 1 100%;color:var(--ink);font-size:15px}
+  main[data-page=jobs] table.tb td small.ph-hide{display:none}
+  main[data-page=jobs] .vh{min-height:96px}
+  main[data-page=jobs] .jsum{margin-bottom:4px}
+  main[data-page=jobs] .jkey{display:none}
+}
+.ai-it .bd-x{display:block;color:var(--muted);font-size:14.5px}
+.stg.jstg span em{display:block;font-style:normal;font-size:13.5px;color:var(--muted)}
+@media(max-width:899px){
+  main[data-page=jobs] .jstg{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px;margin:0}
+  main[data-page=jobs] .jstg span{font-size:14px}
+  main[data-page=jobs] .jstg span em{font-size:13px}
+  main[data-page=jobs] .fl-key{display:flex;font-size:13.5px}
+  main[data-page=jobs] .ai-inbox .ai-it .ai-go{min-height:44px}
+}
+@media(min-width:1201px){main[data-page=jobs] .jws .hb{gap:16px}}
+/* --- Safety --- */
+/* recent reports in two columns: pairs start level */
+@media(min-width:900px){
+  main[data-page=safety] .sf-rep table.tb tbody{align-items:stretch}
+  main[data-page=safety] .sf-rep table.tb tbody tr{align-content:flex-start;align-items:flex-start!important}
+}
+/* phone: the 7 days become a swipe row, each day says what is due */
+@media(max-width:899px){
+  .xt-days{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 0 6px;-webkit-overflow-scrolling:touch}
+  .xt-d{flex:0 0 128px;scroll-snap-align:start;align-items:flex-start!important;text-align:left!important;padding:8px 10px!important}
+  .xt-d .xt-what{display:block!important;font-size:13.5px}
+  .xt-d.now .xt-dt{display:block!important}
+  .xt-d .xt-w{font-size:13px!important}
+  .xt-sw{display:block}
+  main[data-page=safety] .xt-od{margin-top:6px}
+}
+.xt-sw{display:none;margin:0 0 4px;color:var(--muted);font-size:14px}
+main[data-page=safety] .sf-chart svg.ch{width:100%;height:auto}
+/* r10b: tighter phones */
+em.late{font-style:normal;font-weight:700;color:#541519}
+.sb-f b .pill{color:#fff!important;font-size:13px}
+@media(max-width:899px){
+  main[data-page=jobs] table.tb td:first-child small{display:none!important}
+  main[data-page=enquiries] table.tb td:first-child small{display:inline!important;margin-left:6px;font-size:14px}
+  main[data-page=enquiries] .wf h2{margin-bottom:8px}
+  main[data-page=enquiries] .wf .hb{gap:8px}
+  main[data-page=safety] .sf-perm table.tb tbody tr:not(.ph-row){display:grid!important;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:2px 10px}
+  main[data-page=safety] .sf-perm table.tb tbody tr td:first-child{grid-column:1/4;grid-row:1}
+  main[data-page=safety] .sf-perm table.tb tbody tr td[data-label=Time]{grid-column:1;grid-row:2;white-space:nowrap}
+  main[data-page=safety] .sf-perm table.tb tbody tr td[data-label=Status]{grid-column:2;grid-row:2}
+  main[data-page=safety] .sf-perm table.tb tbody tr td.acts{grid-column:4;grid-row:1/3;margin:0!important;align-self:center}
+}
+@media(max-width:899px){main[data-page=safety] .due-l li{padding:6px 0}main[data-page=safety] .sf-rep table.tb tbody tr{padding:8px 2px!important}}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=safety] .due-l li{padding:6px 0}
+  main[data-page=safety] .sf-rep table.tb tbody tr{padding:8px 0}
+  main[data-page=safety] .sf-perm table.tb td{padding-top:6px;padding-bottom:6px}
+}
+@media(max-width:899px){main[data-page=today] .ai-cols > .card > .more-link{margin:2px 0 -6px;padding-top:0}main[data-page=today] .more16{margin-top:8px}main[data-page=today] .ai-nums{margin-top:-4px}}
+/* r10c: Today phone keeps the big photo (home page rule); the three fold cards sit as one list, one row each */
+@media(max-width:899px){
+  main[data-page=today] .fold-card{padding-top:4px!important;padding-bottom:4px!important}
+  main[data-page=today] .fold-card + .fold-card{margin-top:-12px!important;border-top:1px solid var(--line);border-top-left-radius:0;border-top-right-radius:0}
+  main[data-page=today] .fold-card:has(+ .fold-card){border-bottom-left-radius:0;border-bottom-right-radius:0}
+  main[data-page=today] .fold-card .fold:not([open]) > summary{flex-wrap:nowrap;min-height:54px;gap:10px}
+  main[data-page=today] .fold-card .fold:not([open]) > summary h2{flex:none;font-size:16.5px}
+  main[data-page=today] .fold-card .fold:not([open]) .fs-pv{order:2;flex:1 1 auto;min-width:0;text-align:right;font-size:14px;line-height:1.25}
+  main[data-page=today] .fold-card .fold:not([open]) .fs-btn{order:3;font-size:0;gap:0;padding:0 2px;min-height:0;border:0;background:none}
+  main[data-page=today] .fold-card .fold[open] > summary{padding-top:8px}
+  main[data-page=today] .fold[open] .fs-body{padding-bottom:10px}
+}
+@media(max-width:899px){
+  main[data-page=today] .ai-hero{margin-bottom:-30px!important}
+  main[data-page=today] .ai-hero .hero-t{bottom:44px!important}
+  main[data-page=today] .ai-row{position:relative;z-index:2}
+}
+/* r10d: Tier 1 chip sits on its own line under the client name, everywhere */
+.pill.tier{display:block!important;width:fit-content;margin:4px 0 2px!important}
+.ai-it b .pill.tier{margin-left:0!important}
+.bj-cap{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+@media(min-width:1201px){main[data-page=today] .ai-cols > .card .ai-q li{padding:14px 0}.hb li{grid-template-columns:minmax(0,15em) minmax(60px,1fr) auto}}
+@media(max-width:1200px){.bj-cap{display:none}}
+.rp-sum{list-style:none;margin:12px 0 0;padding:0}
+.rp-sum li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.rp-sum b{color:var(--ink)}
+.rp-sum span{color:var(--muted);text-align:right}
+@media(min-width:900px) and (max-width:1200px){main[data-page=today] .feed li a{min-height:0;padding:6px 0;font-size:14.5px;line-height:1.3}main[data-page=today] .feed time{font-size:13.5px}}
+@media(max-width:899px){main[data-page=enquiries] .sb-n{font-size:26px;line-height:1}main[data-page=enquiries] .sboard{gap:8px}main[data-page=enquiries] .card h2 small .ph-hide{display:none}}
+.feed li a{display:block!important;padding:11px 0;min-height:44px;line-height:1.3}
+@media(min-width:900px) and (max-width:1200px){main[data-page=today] .feed li a{min-height:0;padding:7px 0}}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=today] .fold-card{padding-top:6px!important;padding-bottom:6px!important}
+  main[data-page=today] .fold-card .fold:not([open]) > summary{flex-wrap:nowrap;min-height:54px;gap:10px}
+  main[data-page=today] .fold-card .fold:not([open]) > summary h2{flex:none;font-size:16.5px}
+  main[data-page=today] .fold-card .fold:not([open]) .fs-pv{order:2;flex:1 1 auto;min-width:0;text-align:right;font-size:14px;line-height:1.25}
+  main[data-page=today] .fold-card .fold:not([open]) .fs-btn{order:3;font-size:0;gap:0;padding:0 2px;min-height:0;border:0;background:none}
+  main[data-page=today] .fold-card .fold.pinned > summary{padding-top:10px}
+}
+@media(max-width:899px){
+  main[data-page=enquiries] .vh p{font-size:15px;line-height:1.4}
+  main[data-page=enquiries] .tenders .ai-q li{padding:8px 0;font-size:15px}
+  main[data-page=enquiries] .aisum{font-size:14.5px;padding:8px 10px}
+  main[data-page=enquiries] .wf .hb li{font-size:14.5px}
+}
+/* search: a row the search hides stays hidden, whatever the row layout says */
+#view [hidden],#view tr[hidden]{display:none!important}
+
+/* ===== r11 (15 Dec): record trail, meaning lines kept at every width, even tender row, photo bands ===== */
+/* Enquiries: state folded into the Kind cell where the State column is hidden (1200 and under) */
+.st-in{display:none}
+@media(max-width:1200px){.st-in{display:inline}}
+.st-key{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--muted)}
+.st-key b{color:var(--ink)}
+.sb-col.sb-done{border-left-color:#8A93A6!important}
+@media(min-width:1201px){
+  main[data-page=enquiries] .lstack > .card{display:flex;flex-direction:column}
+  main[data-page=enquiries] .lstack > .card > .tw{flex:1 1 auto;display:flex;flex-direction:column}
+  main[data-page=enquiries] .lstack > .card > .tw > table{flex:1 1 auto;height:100%}
+  main[data-page=enquiries] .st-key{margin-top:auto}
+}
+/* Tenders: each step says what it means; 5 even columns, one swipe row on phone */
+.stg.tn-st span i{display:block;font-style:normal;font-size:13.5px;line-height:1.3;color:var(--muted);margin:2px 0 4px}
+.stg.tn-st span em{font-weight:700;color:var(--ink)!important}
+.tn-key{display:block!important}
+@media(max-width:899px){
+  main[data-page=enquiries] .stg.tn-st{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 0 6px;margin:0 0 6px;-webkit-overflow-scrolling:touch}
+  main[data-page=enquiries] .stg.tn-st > span{flex:0 0 124px;scroll-snap-align:start}
+  main[data-page=enquiries] .tn-key{margin:4px 0 8px;font-size:14px;line-height:1.4}
+}
+/* Today: the "5 biggest = 59%" line stays at every width */
+.bj-cap{display:block!important}
+/* Jobs: client and job code on every row, and the Built / Spent key, on phone too */
+@media(max-width:899px){
+  main[data-page=jobs] table.tb td:first-child small{display:block!important;font-size:14px;line-height:1.3;margin-top:1px;color:var(--muted)}
+  main[data-page=jobs] .jkey{display:block!important;margin-top:6px;font-size:14px}
+  main[data-page=jobs] .jsum{font-size:15px;line-height:1.4}
+}
+/* Jobs phone: breakdown rows read title + button on one line, details full width below (like Today) */
+@media(max-width:899px){
+  main[data-page=jobs] .ai-inbox .ai-it{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"t g" "d d" "x x";row-gap:3px;column-gap:10px;align-items:center;padding:8px 0 8px 12px}
+  main[data-page=jobs] .ai-inbox .ai-it > div{display:contents}
+  main[data-page=jobs] .ai-inbox .ai-it > div > b{grid-area:t;line-height:1.3}
+  main[data-page=jobs] .ai-inbox .ai-it > div > span:not(.bd-x){grid-area:d;padding-right:10px;font-size:15px;line-height:1.35}
+  main[data-page=jobs] .ai-inbox .ai-it > div > .bd-x{grid-area:x;padding-right:10px}
+  main[data-page=jobs] .ai-inbox .ai-it .ai-go{grid-area:g!important;align-self:start;width:auto!important;justify-self:end!important;min-height:44px;padding:6px 14px}
+}
+/* Safety: the reports list reaches the closed ones on phone */
+.rmore{display:none}
+@media(max-width:899px){
+  .rmore{display:inline-flex}
+  main[data-page=safety] #reptb.all tbody tr.ph-row{display:flex!important}
+}
+/* Safety phone: permit rows keep the isolation or work zone */
+@media(max-width:899px){
+  main[data-page=safety] .sf-perm table.tb tbody tr td.ph-col{display:block!important;grid-column:1/4;grid-row:2;color:var(--ink);font-size:14.5px;line-height:1.3}
+  main[data-page=safety] .sf-perm table.tb tbody tr:not(.ph-row) td[data-label=Time]{grid-row:3}
+  main[data-page=safety] .sf-perm table.tb tbody tr:not(.ph-row) td[data-label=Status]{grid-row:3}
+  main[data-page=safety] .sf-perm table.tb tbody tr td.acts{grid-row:1/4!important}
+}
+/* Photo bands. Safety and Jobs at 900+: the photo sits at the right, the words on navy at the left (as on Enquiries) */
+@media(min-width:900px){
+  main[data-page=safety] .vh{background-color:#17302F!important;background-repeat:no-repeat!important;background-size:640px auto!important;background-position:right 34%!important}
+  main[data-page=safety] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 640px),#17302F00 calc(100% - 540px))!important}
+  main[data-page=safety] .vh p{max-width:calc(100% - 640px)}
+}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=safety] .vh{background-size:400px auto!important;background-position:right 34%!important}
+  main[data-page=safety] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 400px),#17302F00 calc(100% - 330px))!important}
+  main[data-page=safety] .vh p{max-width:calc(100% - 400px)}
+}
+main[data-page=jobs] .vh{background-position:center 58%!important}
+/* phone bands: the top strip shows the photo with a light shade; the words sit lower on a firm shade */
+@media(max-width:899px){
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh{padding-top:62px!important;background-size:cover!important}
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh::before{background:linear-gradient(180deg,rgba(23,48,47,.08) 0px,rgba(23,48,47,.08) 34px,rgba(23,48,47,.72) 64px,rgba(23,48,47,.9) 96px,rgba(23,48,47,.92) 100%)!important}
+  main[data-page=enquiries] .vh{background-position:right 30%!important}
+  main[data-page=jobs] .vh{background-position:center 40%!important}
+  main[data-page=safety] .vh{background-position:center 22%!important}
+}
+/* r11b: phone height trims */
+@media(max-width:1200px) and (min-width:900px){.st-in{display:inline}}
+@media(max-width:899px){
+  .st-in{display:none!important}
+  .st-key{display:none}
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh{padding-top:46px!important}
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh::before{background:linear-gradient(180deg,rgba(23,48,47,.06) 0px,rgba(23,48,47,.06) 22px,rgba(23,48,47,.6) 46px,rgba(23,48,47,.88) 78px,rgba(23,48,47,.92) 100%)!important}
+  main[data-page=jobs] table.tb td:first-child small .jx{display:none}
+  main[data-page=jobs] .fl-key{display:none!important}
+  /* Safety reports: when and job on the same line as the two labels */
+  main[data-page=safety] .sf-rep table.tb tbody tr:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 6px}
+  main[data-page=safety] .sf-rep table.tb tbody tr.ph-row:not([hidden]){display:none!important}
+  main[data-page=safety] #reptb.all tbody tr.ph-row:not([hidden]){display:grid!important}
+  main[data-page=safety] .sf-rep table.tb tbody td:first-child{display:contents}
+  main[data-page=safety] .sf-rep table.tb tbody td:first-child > b{grid-column:1/-1;grid-row:1}
+  main[data-page=safety] .sf-rep table.tb tbody td:first-child > small{grid-column:1;grid-row:2;font-size:14px}
+  main[data-page=safety] .sf-rep table.tb tbody td[data-label=Type]{grid-column:2;grid-row:2}
+  main[data-page=safety] .sf-rep table.tb tbody td[data-label=Status]{grid-column:3;grid-row:2}
+}
+/* r11c */
+@media(max-width:1200px){.st-key{display:none}}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=enquiries] .vh{background-size:340px auto!important}
+  main[data-page=enquiries] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 340px),#17302F00 calc(100% - 280px))!important}
+  main[data-page=enquiries] .vh p{max-width:calc(100% - 340px)}
+  main[data-page=safety] .sf-perm table.tb{table-layout:fixed;width:100%}
+  main[data-page=safety] .sf-perm table.tb th{white-space:normal;line-height:1.25}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(1){width:31%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(2){width:27%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(3){width:14%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(4){width:14%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(5){width:14%}
+  main[data-page=safety] .sf-perm table.tb td{padding-left:6px;padding-right:6px}
+  main[data-page=safety] .sf-perm table.tb td:first-child small{white-space:normal}
+}
+@media(max-width:899px){
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh{padding-top:40px!important}
+  main[data-page=safety] .g21.t1 > .stack.side{order:0}
+  main[data-page=safety] .xt-urg{display:none}
+  main[data-page=safety] .due-l li{padding:4px 0}
+  main[data-page=jobs] table.tb tbody tr{padding:6px 2px!important}
+}
+@media(max-width:899px){main[data-page=today] .ai-n small{min-height:0!important}}
+@media(max-width:899px){
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh{padding-top:36px!important}
+  main[data-page=jobs] .jws .hb{gap:6px}
+  main[data-page=jobs] .jmore{margin-top:8px}
+  main[data-page=jobs] .ai-inbox .ai-it{padding-top:6px;padding-bottom:6px;margin-top:6px}
+}
+.stg.tn-st > span{display:flex;flex-direction:column}
+.stg.tn-st > span em{margin-top:auto}
+/* r11: Jobs band at 900+ matches Enquiries and Safety: photo at the right, words on navy at the left */
+@media(min-width:900px){
+  main[data-page=jobs] .vh{background-color:#17302F!important;background-repeat:no-repeat!important;background-size:640px auto!important;background-position:right 55%!important}
+  main[data-page=jobs] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 640px),#17302F00 calc(100% - 540px))!important}
+  main[data-page=jobs] .vh p{max-width:calc(100% - 640px)}
+}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=jobs] .vh{background-size:400px auto!important}
+  main[data-page=jobs] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 400px),#17302F00 calc(100% - 330px))!important}
+  main[data-page=jobs] .vh p{max-width:calc(100% - 400px)}
+}
+@media(max-width:899px){main[data-page=safety] .vh{background-position:center 85%!important}}
+/* r11: local shade behind the page title on phone bands, so the photo stays bright beside it */
+@media(max-width:899px){
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh h1{flex:0 0 auto;width:fit-content;max-width:100%;margin-left:-14px;padding:2px 26px 2px 14px;border-radius:0 999px 999px 0;background:linear-gradient(90deg,rgba(23,48,47,.78) 0%,rgba(23,48,47,.7) 75%,rgba(23,48,47,0) 100%)}
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh p{flex:1 1 100%}
+  main .ai-hero::before{background:linear-gradient(180deg,rgba(23,48,47,.2) 0%,rgba(23,48,47,.5) 45%,rgba(23,48,47,.92) 78%,rgba(23,48,47,.94) 100%)!important}
+}
+@media(min-width:900px) and (max-width:1200px){
+  main .ai-hero::before{background:linear-gradient(90deg,rgba(23,48,47,.93) 0%,rgba(23,48,47,.82) 50%,rgba(23,48,47,.55) 75%,rgba(23,48,47,.1) 100%)!important}
+}
+@media(max-width:899px){
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh{padding-top:32px!important}
+  main:is([data-page=enquiries],[data-page=jobs],[data-page=safety]) .vh::before{background:linear-gradient(180deg,rgba(23,48,47,.04) 0px,rgba(23,48,47,.1) 14px,rgba(23,48,47,.55) 40px,rgba(23,48,47,.78) 64px,rgba(23,48,47,.8) 100%)!important}
+}
+
+/* ===== r12 (15 Dec): slim Today band, one clear first task, quiet sample strip, navy for biggest ===== */
+/* 3. sample-data strip: quiet sand, dark text, same words (not the warning red) */
+.demo{background:#EADCC4!important;color:#1F4A4F!important;font-weight:600!important;border-bottom:1px solid #D6C3A2}
+/* 1. Today band: about 23% of the screen tall, 160px at least, at every width; photo kept bright */
+main[data-page=today] .ai-hero{height:max(160px,23vh)!important;min-height:160px!important;margin:0 0 16px!important;background-position:center 52%!important}
+main[data-page=today] .ai-hero .hero-t{top:auto!important;bottom:18px!important}
+main[data-page=today] .ai-hero h1{font-size:32px;margin-bottom:2px}
+main[data-page=today] .ai-hero .hero-d{margin-bottom:4px}
+main[data-page=today] .ai-hero .hero-l{margin:0}
+@media(min-width:900px){main[data-page=today] .ai-hero::before{background:linear-gradient(90deg,rgba(23,48,47,.9) 0%,rgba(23,48,47,.62) 30%,rgba(23,48,47,0) 56%)!important}}
+@media(min-width:900px) and (max-width:1200px){main[data-page=today] .ai-hero::before{background:linear-gradient(90deg,rgba(23,48,47,.92) 0%,rgba(23,48,47,.7) 45%,rgba(23,48,47,0) 78%)!important}}
+@media(max-width:899px){
+  main[data-page=today] .ai-hero{margin-bottom:10px!important}
+  main[data-page=today] .ai-hero .hero-t{bottom:12px!important;left:14px!important}
+  main[data-page=today] .ai-hero h1{font-size:26px}
+  main[data-page=today] .ai-hero .hero-l{font-size:15px;line-height:1.3}
+  main[data-page=today] .ai-hero::before{background:linear-gradient(180deg,rgba(23,48,47,0) 0%,rgba(23,48,47,.05) 30%,rgba(23,48,47,.72) 62%,rgba(23,48,47,.9) 100%)!important}
+}
+/* 4. Needs you today stays first at every width; the 4 tiles follow it */
+@media(max-width:1100px){main[data-page=today] .ai-nums{order:1!important}}
+@media(min-width:900px) and (max-width:1100px){
+  main[data-page=today] .ai-nums{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px}
+  main[data-page=today] .ai-n{padding:10px 14px!important}
+  main[data-page=today] .ai-n small{min-height:0!important}
+  main[data-page=today] .ai-n strong{font-size:24px!important;margin:0}
+}
+/* 2. one clear first task: the breakdown over target */
+.crit-tag{display:block;font:800 12.5px/1.2 var(--fb);letter-spacing:.07em;text-transform:uppercase;color:#541519;margin:0 0 3px}
+main[data-page=today] .ai-inbox .ai-it.crit{border-left:6px solid var(--orange)!important;background:#F5EBDD!important;padding-left:12px!important;padding-right:10px!important;border-radius:0 10px 10px 0}
+main[data-page=today] .ai-inbox .ai-it.crit .ai-ic{background:var(--orange)!important;color:#1F4A4F!important}
+main[data-page=today] .ai-inbox .ai-it:not(.crit) .ai-ic{background:var(--navy2)!important;color:#fff!important}
+main[data-page=today] .ai-inbox .ai-it.crit .ai-go{background:#1F4A4F!important;color:#fff!important;box-shadow:0 8px 18px -10px rgba(23,48,47,.8)}
+.ai-go.ol{background:transparent!important;color:#1F4A4F!important;border:2px solid #2F6A70!important;font-weight:700}
+.ai-go.ol:hover{background:#F2E9DA!important}
+@media(max-width:899px){
+  main[data-page=today] .ai-inbox .ai-it:not(.crit){border-left:3px solid #2F6A70!important}
+  main[data-page=today] .ai-inbox .ai-it.crit{border-left-width:7px!important}
+  main[data-page=today] .ai-inbox .ai-it .ai-go{padding:6px 12px}
+}
+/* 9. biggest bars in navy; orange stays for warnings only */
+.hb-t i{background:#2F6A70!important}
+.hb-t i.hot{background:#1F4A4F!important}
+svg.ch .bar{fill:#2F6A70!important}
+svg.ch .top1{fill:#1F4A4F!important}
+/* 6. meaning lines at every width */
+.st-key{display:block!important}
+@media(max-width:1200px){main[data-page=enquiries] .st-key{margin-top:8px;padding-top:8px;font-size:14px;line-height:1.4}}
+main[data-page=enquiries] .wf .hb b{white-space:nowrap}
+/* 5. breakdowns: what tech sent and on site mean */
+.bd-def{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45;color:var(--muted)}
+.bd-def b{color:var(--ink)}
+@media(min-width:900px){main[data-page=jobs] #breakdowns{display:flex;flex-direction:column}main[data-page=jobs] #breakdowns .bd-def{margin-top:auto}}
+@media(max-width:899px){.bd-def{font-size:14px;line-height:1.4;margin-top:6px;padding-top:6px}}
+/* 7. Safety band: Australian hi-vis crew at a kiosk substation; Enquiries band keeps the whole face */
+@media(min-width:900px){
+  main[data-page=safety] .vh{background-size:640px auto!important;background-position:right 74%!important}
+  main[data-page=enquiries] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 560px),#17302F00 calc(100% - 532px))!important}
+}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=safety] .vh{background-size:420px auto!important;background-position:right 72%!important}
+  main[data-page=safety] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 420px),#17302F00 calc(100% - 392px))!important}
+  main[data-page=safety] .vh p{max-width:calc(100% - 420px)}
+  main[data-page=enquiries] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 340px),#17302F00 calc(100% - 318px))!important}
+}
+@media(max-width:899px){main[data-page=safety] .vh{background-position:30% 70%!important}}
+/* 8. fill the empty card bottoms; swipe cue; permit table fits at 1000 */
+.due-sum{display:none}
+@media(min-width:1201px){
+  main[data-page=safety] .sf-due{display:flex;flex-direction:column}
+  main[data-page=safety] .sf-due .due-sum{display:block;margin-top:auto;padding-top:12px}
+}
+@media(max-width:899px){
+  .xt-days,main[data-page=enquiries] .stg.tn-st{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 36px),rgba(0,0,0,.25) 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 36px),rgba(0,0,0,.25) 100%);padding-right:30px!important;scroll-padding-right:30px}
+  .xt-days::after,main[data-page=enquiries] .stg.tn-st::after{content:"";flex:0 0 1px}
+}
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=safety] .sf-perm table.tb th:nth-child(1){width:29%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(2){width:25%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(3){width:13%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(4){width:15%}
+  main[data-page=safety] .sf-perm table.tb th:nth-child(5){width:18%}
+  main[data-page=safety] .sf-perm table.tb td.acts{text-align:right;padding-right:0!important}
+  main[data-page=safety] .sf-perm table.tb td.acts .bt{padding-left:10px;padding-right:10px;max-width:100%}
+}
+/* r12b: height trims after the meaning lines went back in */
+@media(min-width:900px) and (max-width:1200px){
+  main[data-page=safety] .vh{background-size:400px auto!important}
+  main[data-page=safety] .vh::before{background:linear-gradient(90deg,#17302F 0%,#17302F calc(100% - 400px),#17302F00 calc(100% - 372px))!important}
+  main[data-page=safety] .vh p{max-width:calc(100% - 400px)}
+  main[data-page=enquiries] table.tb tbody td{padding-top:7px;padding-bottom:7px}
+}
+main[data-page=today] .ai-hero::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:0;border-radius:inherit;background-image:var(--heroimg)!important;background-size:cover;background-position:center 52%;filter:contrast(1.1) saturate(1.2);pointer-events:none}
+main[data-page=today] .ai-hero::before{z-index:1!important}
+main[data-page=today] .ai-hero > .hero-t{z-index:2!important}
+@media(min-width:1201px){main[data-page=today] .ai-hero::before{background:linear-gradient(90deg,rgba(23,48,47,.9) 0%,rgba(23,48,47,.78) 30%,rgba(23,48,47,.35) 46%,rgba(23,48,47,0) 60%)!important}}
+@media(max-width:899px){
+  /* Enquiries phone */
+  main[data-page=enquiries] .sb-col{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:6px}
+  main[data-page=enquiries] .sb-col .sb-h{grid-column:1;grid-row:1}
+  main[data-page=enquiries] .sb-col .sb-n{grid-column:2;grid-row:1;margin:0}
+  main[data-page=enquiries] .sb-col .sb-f{grid-column:1/-1;grid-row:2;margin-top:2px}
+  main[data-page=enquiries] .stack.side .meta{display:none}
+  main[data-page=enquiries] .wf .hb li{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "t t";gap:2px 8px;align-items:center}
+  main[data-page=enquiries] .wf .hb .hb-l{grid-area:l}
+  main[data-page=enquiries] .wf .hb b{grid-area:v}
+  main[data-page=enquiries] .wf .hb .hb-t{grid-area:t;height:7px;width:100%}
+  main[data-page=enquiries] .wf h2,main[data-page=enquiries] .tenders h2{flex-wrap:wrap}
+  main[data-page=enquiries] .tenders h2 small{flex:1 1 100%;text-align:left;margin-left:0}
+  main[data-page=enquiries] table.tb tbody tr{padding-top:7px!important;padding-bottom:7px!important}
+  /* Jobs phone */
+  main[data-page=jobs] .bd-x .loc{display:none}
+  main[data-page=jobs] .ai-inbox .ai-it .ai-go{font-size:14.5px!important;padding:6px 10px!important}
+}
+.bd-def.bd-s{display:none}
+@media(max-width:899px){
+  main[data-page=jobs] .bd-def:not(.bd-s){display:none}
+  main[data-page=jobs] .bd-def.bd-s{display:block}
+  main[data-page=enquiries] .wf h2{flex-wrap:nowrap}
+  main[data-page=enquiries] .wf .hb li{gap:0 8px}
+}
+.bd-x em.late{white-space:nowrap}
+main[data-page=jobs] .jst .jstg{margin-bottom:0!important}
+main[data-page=jobs] .jst{padding-bottom:14px}
+@media(max-width:1200px){main[data-page=enquiries] .stack.side .meta{display:none}}
+/* r12c: swipe cue on phone swipe rows, peek of the next card */
+.swipe-cue{display:none}
+@media(max-width:899px){
+  .swipe-cue{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#1F4A4F;white-space:nowrap}
+  .swipe-cue svg{width:15px;height:15px;flex:none}
+  main[data-page=enquiries] .stg.tn-st > span{flex:0 0 136px!important}
+  main[data-page=enquiries] .wf h2{font-size:17px}
+  main[data-page=enquiries] .wf h2 small{font-size:13.5px;white-space:nowrap}
+  main[data-page=safety] .vh{background-size:150% auto!important;background-position:0% 97%!important}
+}
+@media(max-width:899px){
+  main[data-page=enquiries] table.tb tbody td:first-child b .pill.tier{display:inline-block!important;margin:0 0 0 6px!important;vertical-align:1px}
+  main[data-page=safety] .sf-due h2{font-size:17px}
+  main[data-page=safety] .sf-due h2 small{font-size:13.5px;white-space:nowrap}
+}
+@media(max-width:899px){main[data-page=enquiries] .wf .hb li{row-gap:3px}main[data-page=enquiries] .wf .hb{gap:8px}}
+@media(min-width:900px) and (max-width:1200px){main[data-page=today] .ai-hero::before{background:linear-gradient(90deg,rgba(23,48,47,.92) 0%,rgba(23,48,47,.82) 48%,rgba(23,48,47,.5) 70%,rgba(23,48,47,0) 88%)!important}}
+/* r12: a breakdown with power restored sits on a light teal (done) background */
+main[data-page=jobs] .ai-inbox .ai-it.ok{background:#DCEDE9!important;border-radius:10px;padding-left:10px!important;padding-right:10px!important;margin-top:6px}
+/* r8 (17 Dec): Today top row ends level (tiles share the height, content centred); one phone label style for every table cell */
+@media(min-width:1101px){main[data-page=today] .ai-row{align-items:stretch!important}main[data-page=today] .ai-nums{grid-auto-rows:1fr;align-content:stretch}main[data-page=today] .ai-n{display:flex!important;flex-direction:column;justify-content:center}main[data-page=today] .ai-inbox{display:flex;flex-direction:column;justify-content:space-between}}
+@media(max-width:899px){
+ main table.tb td[data-label]:not(:first-child):not(.acts)::before{display:inline!important;content:attr(data-label) ": "!important;font-size:13px!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;color:var(--muted)!important;margin-right:2px}
+ main table.tb td[data-label]:has(> .bt)::before{content:none!important}
+ main table.tb td .cact{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+ .legend-m{display:block!important}
+}
+.legend-m{display:none;margin:8px 2px 0;font-size:13px;line-height:1.35;color:var(--muted)}

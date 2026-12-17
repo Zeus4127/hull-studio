@@ -1,0 +1,15 @@
+/* Studio Hull shared date picker (master). Colours come from the site: --dp-acc, --dp-bg, --dp-ink */
+.dp{position:relative;display:block}
+.dp-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--dp-ink,#2B1E16) 28%,transparent);border-radius:8px;background:var(--dp-bg,#fff);color:var(--dp-ink,#2B1E16);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.dp-btn svg{width:20px;height:20px;flex:none;color:var(--dp-acc,#8E3A22)}
+.dp-btn:focus-visible{outline:3px solid var(--dp-acc,#8E3A22);outline-offset:2px}
+.dp-pop{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:min(330px,86vw);padding:12px;border-radius:12px;background:var(--dp-bg,#fff);color:var(--dp-ink,#2B1E16);box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}
+.dp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dp-h b{font-size:16px}
+.dp-nav{width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:inherit;font-size:24px;cursor:pointer}
+.dp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dp-w{font-size:12px;font-weight:700;opacity:.8;padding:4px 0}
+.dp-d{height:42px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.dp-d:hover{background:color-mix(in srgb,var(--dp-acc,#8E3A22) 14%,transparent)}
+.dp-d.on{background:var(--dp-acc,#8E3A22);color:#fff;font-weight:700}
+.dp-d:disabled{opacity:.35;cursor:default}

@@ -1,0 +1,226 @@
+[
+ {
+  "name": "cellar-door",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 5490196",
+  "url": "https://www.pexels.com/photo/5490196/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "market",
+  "w": 2400,
+  "h": 3200,
+  "source": "Pexels photo 27592995",
+  "url": "https://www.pexels.com/photo/27592995/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "golf",
+  "w": 2400,
+  "h": 3371,
+  "source": "Pexels photo 35918463",
+  "url": "https://www.pexels.com/photo/35918463/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "breakfast",
+  "w": 2400,
+  "h": 3000,
+  "source": "Pexels photo 5591699",
+  "url": "https://www.pexels.com/photo/5591699/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "steak-flame",
+  "w": 2385,
+  "h": 4240,
+  "source": "Pexels photo 36543125",
+  "url": "https://www.pexels.com/photo/36543125/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "steak-plate",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 39452690",
+  "url": "https://www.pexels.com/photo/39452690/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "steak-cut",
+  "w": 2400,
+  "h": 3598,
+  "source": "Pexels photo 14987828",
+  "url": "https://www.pexels.com/photo/14987828/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "vines",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 26887756",
+  "url": "https://www.pexels.com/photo/26887756/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "creek",
+  "w": 2400,
+  "h": 1602,
+  "source": "Pexels photo 8608264",
+  "url": "https://www.pexels.com/photo/8608264/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "girraween-tors",
+  "w": 2400,
+  "h": 1800,
+  "source": "Pexels photo 3623669",
+  "url": "https://www.pexels.com/photo/3623669/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "dining-hall",
+  "w": 2400,
+  "h": 1601,
+  "source": "Pexels photo 33454120",
+  "url": "https://www.pexels.com/photo/33454120/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "sunroom",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 13871340",
+  "url": "https://www.pexels.com/photo/13871340/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "steak-platter",
+  "w": 2400,
+  "h": 3598,
+  "source": "Pexels photo 27305335",
+  "url": "https://www.pexels.com/photo/27305335/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "steak-roomsvc",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 37336824",
+  "url": "https://www.pexels.com/photo/37336824/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "cottage",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 2999012",
+  "url": "https://www.pexels.com/photo/2999012/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "town-day",
+  "w": 1535,
+  "h": 1024,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "room-twin",
+  "w": 5500,
+  "h": 3648,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "room-double",
+  "w": 1248,
+  "h": 832,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "rm-double",
+  "w": 1000,
+  "h": 667,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "rm-queen",
+  "w": 5616,
+  "h": 3744,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "rm-twin",
+  "w": 1024,
+  "h": 768,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "rm-deluxe",
+  "w": 1024,
+  "h": 768,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "rm-family",
+  "w": 1000,
+  "h": 632,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "breakfast-tray",
+  "w": 1024,
+  "h": 1536,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "sunset",
+  "w": 1024,
+  "h": 1536,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "dining-wheel",
+  "w": 1024,
+  "h": 683,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "steak-garden",
+  "w": 1024,
+  "h": 683,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "hills-road",
+  "w": 1024,
+  "h": 683,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ }
+]

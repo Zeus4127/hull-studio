@@ -1,0 +1,151 @@
+[
+ {
+  "name": "breakfast",
+  "w": 2400,
+  "h": 3000,
+  "source": "Pexels photo 5591699",
+  "url": "https://www.pexels.com/photo/5591699/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "breakfast-table",
+  "w": 2400,
+  "h": 3600,
+  "source": "Pexels photo 32112420",
+  "url": "https://www.pexels.com/photo/32112420/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "wedding",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 38676661",
+  "url": "https://www.pexels.com/photo/38676661/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "conference",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 31107325",
+  "url": "https://www.pexels.com/photo/31107325/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "vines",
+  "w": 2400,
+  "h": 1603,
+  "source": "Pexels photo 8287353",
+  "url": "https://www.pexels.com/photo/8287353/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "granite",
+  "w": 2400,
+  "h": 3200,
+  "source": "Pexels photo 31847519",
+  "url": "https://www.pexels.com/photo/31847519/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "room-double",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 26571204",
+  "url": "https://www.pexels.com/photo/26571204/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "room-tray",
+  "w": 2214,
+  "h": 3936,
+  "source": "Pexels photo 33674436",
+  "url": "https://www.pexels.com/photo/33674436/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "road-in",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 8229756",
+  "url": "https://www.pexels.com/photo/8229756/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "room-family2",
+  "w": 2400,
+  "h": 1800,
+  "source": "Pexels photo 14532311",
+  "url": "https://www.pexels.com/photo/14532311/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "book-vines",
+  "w": 2400,
+  "h": 1600,
+  "source": "Pexels photo 26887756",
+  "url": "https://www.pexels.com/photo/26887756/",
+  "licence": "Pexels License (free, no attribution required)"
+ },
+ {
+  "name": "cottage-house",
+  "w": 2560,
+  "h": 1440,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "cottage-sink",
+  "w": 2560,
+  "h": 1440,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "autumn-gate",
+  "w": 2560,
+  "h": 1440,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "room-twins",
+  "w": 2560,
+  "h": 1440,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "hero-creek",
+  "w": 2560,
+  "h": 1440,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "motel-lead",
+  "w": 2560,
+  "h": 1440,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "room-queen",
+  "w": 2560,
+  "h": 1440,
+  "source": "Owner's own photo from their current website",
+  "url": "",
+  "licence": "Business owner's photo, used only for the in-person demo"
+ },
+ {
+  "name": "about-creek",
+  "source": "Pexels stock (creek)",
+  "licence": "Pexels License"
+ }
+]
