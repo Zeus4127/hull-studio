@@ -409,3 +409,34 @@
 .home:not(.inr) .faq summary{min-height:44px;display:list-item;padding-top:10px;padding-bottom:10px;box-sizing:border-box}
 .home:not(.inr) .k-card .k-main{display:inline-flex;min-height:44px;align-items:center}
 .home.inr .in-ind .k-sub a i{color:#7c6419}
+
+/* shorter phone and tablet Home, every section kept */
+.home .k-now{margin:16px 0 34px}.home .k-chk .setup{margin-top:16px}.home .kept{border:2px solid #0d5068;border-radius:14px;padding:18px;background:#fff;color:#23262b}.home .kept{scroll-margin-top:110px}.home .kept h3{margin:0 0 6px}.home .kept pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#eef4f5;border-radius:10px;padding:12px;margin:12px 0}
+.home:not(.inr) .k-sector img[src*="doctor"],.home:not(.inr) .k-sector:has(a[href="for-health.html"])>img{object-position:22% 0}
+.home:not(.inr) :is(.lab,.k-tag,.k-sector .k-in>em){font-family:Inter,sans-serif;font-weight:700;letter-spacing:0;text-transform:none}.home:not(.inr) .lab::before{display:none}
+.home:not(.inr) .k-spec th{text-transform:none;letter-spacing:0;color:#0d5068;font-weight:700}
+.home:not(.inr) :is(main>.sec,.hm-sv,.hm-lab,.k-how) h2{font-size:clamp(2rem,3.2vw,3.4rem);line-height:1.05}
+@media(min-width:861px){.home:not(.inr) main>.sec[data-sec=about] .split{display:block}.home:not(.inr) main>.sec[data-sec=about] .split>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:start}.home:not(.inr) main>.sec[data-sec=about] .split>div:first-child>:is(.lab,h2,.lead){grid-column:1}.home:not(.inr) main>.sec[data-sec=about] .split .ticks{grid-column:2;grid-row:1/4;align-self:end;margin:0}
+.home:not(.inr) .k-spec{margin-top:26px}.home:not(.inr) .k-spec tbody{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}.home:not(.inr) .k-spec tr{display:block;padding:12px 0}.home:not(.inr) .k-spec :is(th,td){display:block;width:auto;padding:0;border:0}}
+@media(max-width:1000px){
+.home:not(.inr) main>.sec{padding:34px 0}
+.home:not(.inr) .k-demos{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+.home:not(.inr) .k-demo .k-in{padding:12px}
+}
+@media(max-width:860px){.home:not(.inr) .k-cards{display:grid!important;grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:1199px){.home:not(.inr) .k-sector:has(a[href="for-health.html"]) .k-in{padding-top:165px}.home:not(.inr) .k-sector:last-child{grid-column:1/-1}}
+@media(min-width:561px) and (max-width:1199px){.home:not(.inr) .k-sector:last-child .k-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}.home:not(.inr) .k-sector:last-child{min-height:0}
+.home:not(.inr) .k-sector{min-height:0;aspect-ratio:auto}}
+@media(max-width:560px){
+.home:not(.inr) main>.sec{padding:28px 0}.home:not(.inr) main>.sec>.wrap{padding-left:16px;padding-right:16px}
+.home:not(.inr) main>.sec .sh{margin-bottom:16px}.home:not(.inr) main>.sec .lead{margin:8px 0 0;line-height:1.45}
+.home:not(.inr) .k-demo .k-in{padding:10px;gap:4px}.home:not(.inr) .k-demo b{font-size:1.06rem;line-height:1.2}.home:not(.inr) .k-demo small{line-height:1.35;letter-spacing:0}
+.home:not(.inr) .k-demo small{display:block}.home:not(.inr) .k-steps3{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.home:not(.inr) .k-steps3 li>span{padding:2px;gap:6px;white-space:nowrap;border:0;background:none}.home:not(.inr) .k-steps3 [aria-current]>span{padding:2px 10px 2px 2px;background:#f2c230}
+.home:not(.inr) .k-sector{min-height:0;aspect-ratio:auto}.home:not(.inr) .k-sector .k-in{padding:54px 10px 6px}.home:not(.inr) .k-sector b{font-size:1.1rem;line-height:1.15}.home:not(.inr) .k-sector .k-in>em{padding:2px 6px;letter-spacing:0;text-transform:none;margin:0 0 4px}
+.home:not(.inr) .k-sub{margin:0}.home:not(.inr) .k-sub a{min-height:44px;padding:3px 0;line-height:1.2;letter-spacing:0}
+.home:not(.inr) .k-spec{padding:14px 16px}.home:not(.inr) .k-spec tr{display:block;padding:7px 0}.home:not(.inr) .k-spec :is(th,td){display:inline;padding:0;border:0;letter-spacing:0;line-height:1.4;text-transform:none}.home:not(.inr) .k-spec th{color:#0d5068;font-weight:700}.home:not(.inr) .k-spec th::after{content:". "}
+.home:not(.inr) .split{gap:18px}.home:not(.inr) .ticks li{margin:0;padding-top:4px;padding-bottom:4px}
+.home:not(.inr) .fs-txt .pill{display:block!important;background:none;padding:0;margin:0 0 6px;border:0;color:#fff}.home:not(.inr) .faq{display:grid;gap:8px;margin-top:12px}.home:not(.inr) .faq details{margin:0;padding:0}.home:not(.inr) .faq summary{padding:9px 14px;line-height:1.3}.home:not(.inr) .faq details>p{margin:0;padding:2px 14px 12px}
+.home:not(.inr) .k-how .wrap{padding-top:22px;padding-bottom:22px}.home:not(.inr) .hm-proof{padding-top:4px;padding-bottom:0}.home:not(.inr) .k-sector .k-in>em{white-space:nowrap;letter-spacing:-.025em!important}.home:not(.inr) .k-sector:has(a[href="for-health.html"]) .k-in{padding-top:128px}
+.home:not(.inr) .hm-two>*{padding-top:22px;padding-bottom:22px}
+}
