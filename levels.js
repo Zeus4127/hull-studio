@@ -1,0 +1,19 @@
+/* The five levels: one place for every price on Home and Packages. AUD, excluding GST. */
+var LV={"b":{"Small":[500,1200,2600,5000,9800],"Medium":[700,1700,3700,7200,14000],"Large":[1100,2700,5900,11500,22300]},"u":{"Small":[200,300,500,700,1000],"Medium":[280,420,700,980,1400],"Large":[440,680,1120,1560,2240]},"a":{"1":[{"n":"New design and page layout","b":[175,250,400],"u":[25,35,60]},{"n":"Quote or booking request tool","b":[175,250,400],"u":[25,35,60]},{"n":"Real reviews, numbers, work and people","b":[175,250,400],"u":[25,35,60]},{"n":"Speed and easy-access tune-up","b":[175,250,400],"u":[25,35,60]}],"2":[{"n":"Own photos or film","b":[350,500,800],"u":[50,70,110]},{"n":"More pages","b":[350,500,800],"u":[50,70,110]},{"n":"Live booking (replaces the Level 2 request tool)","b":[350,500,800],"u":[50,70,110]},{"n":"You manage bookings and edit your own pages","b":[350,500,800],"u":[50,70,110]}],"3":[{"n":"A tool nobody else in your trade has","b":[600,875,1400],"u":[50,70,110]},{"n":"You edit the new tools and video","b":[600,875,1400],"u":[50,70,110]},{"n":"2 to 3 more working tools, e.g. a finished-jobs map by suburb","b":[600,875,1400],"u":[50,70,110]},{"n":"Video and movement through the site","b":[600,875,1400],"u":[50,70,110]}],"4":[{"n":"Professional 4K shoot of the place","b":[1200,1700,2700],"u":[75,105,170]},{"n":"Phone app","b":[1200,1700,2700],"u":[75,105,170]},{"n":"3D scan or walk-through of the place","b":[1200,1700,2700],"u":[75,105,170]},{"n":"3D animated opening scene","b":[1200,1700,2700],"u":[75,105,170]}]},"n":["Refresh","Remake","Premium","Signature","Flagship"]};
+(function(){var d=document,q=function(s){return [].slice.call(d.querySelectorAll(s))},Z=['Small','Medium','Large'],size='Small',num=function(n){return n.toLocaleString('en-AU')},A=function(n){return 'A$'+num(Math.round(n))};
+var K=d.getElementById('lvSum'),box=d.getElementById('lvAdds');
+function lvl(){var r=d.querySelector('input[name=kl]:checked');return r?+r.value:2}
+function total(){if(!K)return;var l=lvl(),z=Z.indexOf(size),b=LV.b[size][l-1],u=LV.u[size][l-1],n=0;
+(LV.a[l]||[]).forEach(function(a,i){var c=box.querySelector('[data-i="'+i+'"]');if(c&&c.checked){b+=a.b[z];u+=a.u[z];n++}});
+q('.k-more input').forEach(function(c){if(c.checked&&c.id!=='lvUp')b+=+c.value});
+K.textContent='From '+A(b);d.getElementById('lvHalf1').textContent=A(b/2);d.getElementById('lvHalf2').textContent=A(b/2);
+var c=d.getElementById('lvUp');d.getElementById('lvUpP').textContent='from '+A(u)+' a year';d.getElementById('lvYear').textContent=c.checked?'from '+A(u)+' a year':'Not included';
+d.querySelector('.k-total .btn').href='start.html?level='+l;d.getElementById('lvWhat').textContent=size+' business, Level '+l+' '+LV.n[l-1]+(n===4?'. All four add-ons is the same as Level '+(l+1):n?' plus '+n+' add-on'+(n>1?'s':''):'')+'.'}
+function adds(){if(!box)return;var l=lvl(),z=Z.indexOf(size),a=LV.a[l];box.innerHTML=a?a.map(function(x,i){return '<label class="k-add"><input type="checkbox" data-i="'+i+'"><span>'+x.n+'</span><em>+ '+A(x.b[z])+'<small>+ '+A(x.u[z])+' a year</small></em></label>'}).join(''):'<p class="lv-top">Level 5 is the top level, so it already has everything.</p>';total()}
+function set(z){size=z;q('.lv-z button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.z===z))});
+['b','u'].forEach(function(k){q('.lvs [data-'+k+']').forEach(function(e){e.textContent='$'+num(LV[k][z][+e.getAttribute('data-'+k)])})});
+q('[data-kp]').forEach(function(e){e.textContent='from '+A(LV.b[z][+e.getAttribute('data-kp')])});adds()}
+q('.lv-z button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.z)})});
+q('input[name=kl]').forEach(function(r){r.addEventListener('change',adds)});
+if(K)d.querySelector('.k-build').addEventListener('change',function(e){if(e.target.name!=='kl')total()});
+adds()})();

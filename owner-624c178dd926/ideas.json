@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-23",
+  "ideas": [
+    {"id":"oklch","title":"Brand colours set in OKLCH","image":"m/ideas/oklch.jpg","image_note":"Our trial: live Mega Electrics beside the test copy","why":"Shades stay even to the eye. Our trial lost: the dark shade behind the top words looked overcast.","suits":"Any site","site":"Mega Electrics","status":"lost","found_date":"2026-12-23","link":"https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"},
+    {"id":"subgrid","title":"Cards with rows that line up","image":"m/ideas/subgrid.jpg","image_note":"Our own demo picture","why":"Titles and buttons sit level across neighbouring cards.","suits":"Card-heavy sites, catalogues","site":"Granite Belt 3D","status":"not tested","found_date":"2026-12-23","link":"https://ishadeed.com/article/learn-css-subgrid/"},
+    {"id":"balance","title":"Balanced headings","image":"m/ideas/balance.jpg","image_note":"Our own demo picture","why":"No lone word left on the last line of a heading.","suits":"Any site","site":"Studio Hull","status":"not tested","found_date":"2026-12-23","link":"https://developer.chrome.com/docs/css-ui/css-text-wrap-balance"},
+    {"id":"press","title":"Buttons that answer a tap","image":"m/ideas/press.jpg","image_note":"Our own demo picture","why":"A button that shrinks slightly when pressed feels answered.","suits":"Apps, booking and quote buttons","site":"Studio Hull","status":"not tested","found_date":"2026-12-23","link":"https://emilkowal.ski/ui/7-practical-animation-tips"},
+    {"id":"snap","title":"Swipe rows on phones","image":"m/ideas/snap.jpg","image_note":"Our own demo picture","why":"A long phone list becomes a row that snaps, so the page is shorter.","suits":"Sites with long lists","site":"Acreage Finder","status":"not tested","found_date":"2026-12-23","link":"https://web.dev/articles/css-scroll-snap"},
+    {"id":"type","title":"Text that scales smoothly","image":"m/ideas/type.jpg","image_note":"Our own demo picture","why":"Sizes grow steadily from phone to laptop, with no sudden jumps.","suits":"Any site","site":"Travel Hull","status":"not tested","found_date":"2026-12-23","link":"https://utopia.fyi/type/calculator/"}
+  ]
+}
