@@ -401,3 +401,10 @@
 .inr.p-packages .ph{padding-bottom:0}.inr.p-packages .ph img{height:150px!important;min-height:0;aspect-ratio:auto!important;width:100vw!important;max-width:none!important;object-fit:cover!important;object-position:top}
 .inr.p-packages .in-build .k-add:last-child em{max-width:9ch;text-align:right;white-space:normal}
 }
+
+#add-ons,#exclusive,#demos{scroll-margin-top:76px}
+/* Calm banner on Packages, laptop picture on Services, plain question lists */
+.inr .ph.calm{grid-template-columns:minmax(0,40fr) minmax(0,60fr);min-height:clamp(300px,42svh,430px)}.inr .ph.calm img.bg{object-position:60% 50%}
+.inr .in-s1 .pic.lap img{object-position:50% 50%}
+.inr .faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px}.inr .faq summary::-webkit-details-marker{display:none}.inr .faq summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(#0d5068,#0d5068) center/100% 2px no-repeat,linear-gradient(#0d5068,#0d5068) center/2px 100% no-repeat}.inr .faq details[open] summary::after{background:linear-gradient(#0d5068,#0d5068) center/100% 2px no-repeat}
+@media(max-width:700px){.inr .ph.calm>picture{height:auto;aspect-ratio:3/2;position:relative}.inr .ph.calm>picture img.bg{object-position:50% 50%!important;height:100%!important}.inr .in-s1 .pic.lap img{aspect-ratio:3/2;object-position:50% 50%}}
