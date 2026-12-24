@@ -6,10 +6,11 @@
   function load(i){
     var v=vids[i],k=v.dataset.k+(phone.matches?'-p':'-l');
     if(v.dataset.has===k)return;
-    v.dataset.has=k;v.poster='videos/real/'+k+'.jpg?v=8';v.src='videos/real/'+k+'.mp4?v=8';
+    v.dataset.has=k;v.poster='videos/real/'+k+'.jpg?v=8';v.src='videos/real/'+k+'.mp4?v=9';
   }
   function mark(){root.classList.toggle('still',stopped);pause.classList.toggle('off',stopped);pause.setAttribute('aria-label',stopped?'Play the film':'Pause the film');}
   function show(i){
+    if(i!==cur)root.classList.add('go');
     cur=i;load(i);
     vids.forEach(function(v,n){v.classList.toggle('on',n===i);if(n!==i)v.pause();});
     tabs.forEach(function(t,n){t.setAttribute('aria-pressed',n===i);t.querySelector('i').style.transform='scaleX(0)';});
