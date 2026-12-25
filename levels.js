@@ -8,12 +8,13 @@ function total(){if(!K)return;var l=lvl(),z=Z.indexOf(size),b=LV.b[size][l-1],u=
 q('.k-more input').forEach(function(c){if(c.checked&&c.id!=='lvUp')b+=+c.value});
 K.textContent='From '+A(b);d.getElementById('lvHalf1').textContent=A(b/2);d.getElementById('lvHalf2').textContent=A(b/2);
 var c=d.getElementById('lvUp');d.getElementById('lvUpP').textContent='from '+A(u)+' a year';d.getElementById('lvYear').textContent=c.checked?'from '+A(u)+' a year':'Not included';
-d.querySelector('.k-total .btn').href='start.html?level='+l;d.getElementById('lvWhat').textContent=size+' business, Level '+l+' '+LV.n[l-1]+(n===4?'. All four add-ons is the same as Level '+(l+1):n?' plus '+n+' add-on'+(n>1?'s':''):'')+'.'}
+var ad=[],mo=[];if(box)[].forEach.call(box.querySelectorAll('input:checked'),function(x){ad.push(x.dataset.i)});q('.k-more input:checked').forEach(function(x){if(x.dataset.x)mo.push(x.dataset.x)});d.querySelector('.k-total .btn').href='start.html?level='+l+'&size='+size+(ad.length?'&add='+ad.join('.'):'')+(mo.length?'&more='+mo.join('.'):'')+(c.checked?'':'&upkeep=no');d.getElementById('lvWhat').textContent=size+' business, Level '+l+' '+LV.n[l-1]+(n===4?'. All four add-ons is the same as Level '+(l+1):n?' plus '+n+' add-on'+(n>1?'s':''):'')+'.'}
 function adds(){if(!box)return;var l=lvl(),z=Z.indexOf(size),a=LV.a[l];box.innerHTML=a?a.map(function(x,i){return '<label class="k-add"><input type="checkbox" data-i="'+i+'"><span>'+x.n+'</span><em>+ '+A(x.b[z])+'<small>+ '+A(x.u[z])+' a year</small></em></label>'}).join(''):'<p class="lv-top">Level 5 is the top level, so it already has everything.</p>';total()}
-function set(z){size=z;q('.lv-z button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.z===z))});
+function go(){q('.lv-go a').forEach(function(a){a.href=a.getAttribute('href').replace(/&size=\w+|$/,'&size='+size)})}
+function set(z){size=z;go();q('.lv-z button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.z===z))});
 ['b','u'].forEach(function(k){q('.lvs [data-'+k+']').forEach(function(e){e.textContent='$'+num(LV[k][z][+e.getAttribute('data-'+k)])})});
 q('[data-kp]').forEach(function(e){e.textContent='from '+A(LV.b[z][+e.getAttribute('data-kp')])});adds()}
 q('.lv-z button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.z)})});
 q('input[name=kl]').forEach(function(r){r.addEventListener('change',adds)});
 if(K)d.querySelector('.k-build').addEventListener('change',function(e){if(e.target.name!=='kl')total()});
-adds()})();
+adds();go()})();
