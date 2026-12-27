@@ -20,3 +20,36 @@ html,body{overflow-x:clip}
 
 .wh-g .wh-all{background:#06222d;justify-content:flex-end;padding:0 0 22px}
 .wh-g .wh-all::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(4,26,35,.08) 10%,rgba(4,26,35,.9) 44%,rgba(4,26,35,.97) 64%)}
+
+/* Fold-away 90+ Home polish: NEVER shrink text, photos, or cards; fold secondary lower bands cleanly */
+.home:not(.inr) main>.sec.lvs{padding:36px 0 38px}
+.home:not(.inr) main>.sec.hm-fold-sec{padding:18px 0}
+.home:not(.inr) main>.sec.hm-fold-sec:has(.hm-fold[open]){padding:32px 0 38px}
+.hm-fold{margin:0}
+.hm-fold-sum{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:24px;cursor:pointer;min-height:56px;padding:4px 0;border-radius:12px}
+.hm-fold-sum::-webkit-details-marker{display:none}
+.hm-fold-sum:focus-visible{outline:3px solid #f3c02f;outline-offset:4px}
+.hm-fold-copy{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 22px;min-width:0}
+.home:not(.inr) main>.sec.hm-fold-sec h2{margin:0;font-size:clamp(1.85rem,2.5vw,2.55rem);line-height:1.08}
+.hm-fold-copy .lead{margin:0;font-size:17px;line-height:1.4}
+.hm-fold-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;font:600 16px/1 Inter,sans-serif;white-space:nowrap;flex:none;transition:background .2s ease}
+.hm-fold-dark .hm-fold-btn{background:#f3c02f;color:#14272f}
+.hm-fold-dark .hm-fold-sum:hover .hm-fold-btn{background:#ffd147}
+.hm-fold-light .hm-fold-btn{background:#0d5068;color:#fff}
+.hm-fold-light .hm-fold-sum:hover .hm-fold-btn{background:#093647}
+.hm-chev{display:inline-block;width:9px;height:9px;border-right:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.hm-fold[open] .hm-chev{transform:rotate(225deg) translateY(-2px)}
+.hm-close-txt{display:none}
+.hm-fold[open] .hm-open-txt{display:none}
+.hm-fold[open] .hm-close-txt{display:inline}
+.hm-fold-body{padding-top:24px}
+.hm-fold-body .rw-h{margin-bottom:14px;justify-content:flex-end}
+.hm-fold-body .rw-h:not(:has(.rw-b.on)){display:none;margin:0}
+@media(min-width:1181px){.home .mr-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.home .nx .mr-g{grid-template-columns:repeat(4,minmax(0,1fr))}.home .mr-g img{aspect-ratio:16/10}.home .mr-g b{font-size:21px}}
+@media(min-width:960px) and (max-width:1220px){.home .lv-g.rw{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;overflow-x:visible;margin-right:0!important;padding:0!important;margin-bottom:0!important}.home .lv-g.rw .lv{flex:none;min-width:0;width:auto}.home .lv-g.rw .lv:nth-child(1){grid-column:1 / span 2}.home .lv-g.rw .lv:nth-child(2){grid-column:3 / span 2}.home .lv-g.rw .lv:nth-child(3){grid-column:5 / span 2}.home .lv-g.rw .lv:nth-child(4){grid-column:2 / span 2}.home .lv-g.rw .lv:nth-child(5){grid-column:4 / span 2}}
+@media(max-width:959px){.home .lv-g.rw{display:flex!important;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-right:calc(50% - 50vw)!important;padding:2px 24px 26px 0!important;margin-bottom:-16px!important;gap:12px}.home .lv-g.rw::-webkit-scrollbar{display:none}.home .lv-g.rw .lv{flex:0 0 310px;min-width:290px;box-sizing:border-box;scroll-snap-align:start}}
+@media(max-width:700px){.home:not(.inr) main>.sec.lvs{padding:26px 0 28px}.home:not(.inr) main>.sec.hm-fold-sec{padding:18px 0}.home:not(.inr) main>.sec.hm-fold-sec:has(.hm-fold[open]){padding:24px 0 28px}.hm-fold-sum{flex-direction:column;align-items:flex-start;gap:14px}.hm-fold-copy{flex-direction:column;gap:6px}.hm-fold-btn{width:100%;justify-content:center;min-height:48px}.home .lv-g.rw{padding-right:18px!important}.home .lv-g.rw .lv{flex-basis:84%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.hm-fold-btn,.hm-chev{transition:none!important}}
+
+/* Edge-to-edge safe area support */
+@supports(padding:env(safe-area-inset-top)){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
