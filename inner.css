@@ -410,3 +410,7 @@
 @media(max-width:700px){.inr .ph.calm>picture{height:auto;aspect-ratio:3/2;position:relative}.inr .ph.calm>picture img.bg{object-position:50% 50%!important;height:100%!important}.inr .in-s1 .pic.lap img{aspect-ratio:3/2;object-position:50% 50%}}
 
 .inr .b-lv .row{padding-bottom:16px;row-gap:6px}.inr .b-lv .row small{font-weight:400;color:var(--mut)}.b-lv [disabled]+span{opacity:.65}.b-sum{background:#fff;border-left:4px solid var(--red2);padding:12px 18px;margin:4px 0 12px}.b-sum p{margin:4px 0}@media(min-width:1001px){.inr .b-lv .b-sum,.inr .b-lv .note{margin-left:30%}}@media(max-width:700px){.inr .b-lv .row{gap:0;display:block}.inr .b-lv .row label{min-height:44px}}
+
+@media (min-width:861px){.inr .in-s1 .split>div:not(.pic){padding-block:32px}}
+@media (min-width:861px){.inr .in-s1 .split>.pic{position:relative;align-self:stretch;min-height:clamp(330px,29vw,560px)}.inr .in-s1 .pic img{position:absolute;inset:0;height:100%}}
+@media (max-width:860px){.inr .in-ind .k-card:nth-child(n)>img{height:30vw}}
