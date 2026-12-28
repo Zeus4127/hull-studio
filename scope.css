@@ -1,0 +1,27 @@
+/* Studio Hull: one A4 page, only seen on paper or in the saved PDF */
+.scope-sheet{display:none}
+.scope-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:12px 0 0;padding:8px 14px;box-sizing:border-box;border:2px solid #f3c02f;border-radius:999px;background:none;color:#fff;font:600 16px/1.2 Inter,sans-serif;cursor:pointer}
+.inr .in-build .scope-btn:hover{background:#f3c02f;color:#14272f!important}
+.scope-btn:focus-visible,.pb-clear:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.in-app .scope-btn{display:none}
+.inr .in-build .k-breakdown #scopeMsg{margin:8px 0 0;color:#f3c02f;font-weight:600}.inr .in-build #scopeMsg:empty{display:none}
+.pb-clear{min-height:44px;padding:0;border:0;background:none;color:#fff;font:400 16px/1.2 Inter,sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+@media print{
+  @page{size:A4 portrait;margin:12mm 14mm}
+  html,body.has-scope{background:#fff!important;padding:0!important;margin:0!important;min-height:0!important;height:auto!important}
+  body.has-scope>*:not(.scope-sheet){display:none!important}
+  body.has-scope>.scope-sheet{display:block;color:#111;font:400 10.5pt/1.4 Inter,Arial,sans-serif;break-inside:avoid}
+  .scope-sheet *{color:#111;box-sizing:border-box}
+  .scope-sheet header{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #0d5068;padding:0 0 8px}
+  .scope-sheet header p{margin:0;text-align:right}.ss-logo{display:flex;align-items:center;gap:10px}.ss-logo b{font:600 18pt/1 Fraunces,Georgia,serif;color:#0d5068}
+  .ss-top{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:18px;margin:14px 0;padding:12px 0;border-bottom:1px solid #999}
+  .scope-sheet small{font-size:9.5pt;color:#444}.ss-top p{margin:2px 0 0;font-weight:700;font-size:12pt;overflow-wrap:anywhere}.ss-price p{font-size:19pt;line-height:1.1;font-variant-numeric:tabular-nums}
+  .ss-blank{display:block;height:18px;border-bottom:1px solid #111}
+  .ss-cols{display:grid;grid-template-columns:1fr 1.1fr;gap:26px}
+  .scope-sheet h2{font:600 13pt/1.2 Fraunces,Georgia,serif;color:#0d5068;margin:0 0 6px}
+  .scope-sheet ul{margin:0;padding:0 0 0 16px}.scope-sheet li{margin:0 0 4px}
+  .scope-sheet table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.scope-sheet th,.scope-sheet td{padding:4px 0;border-bottom:1px solid #ccc;text-align:left;font-weight:400;vertical-align:top;background:none}
+  .scope-sheet td{text-align:right;padding-left:12px;white-space:nowrap}.ss-t>*{font-weight:700!important;border-top:2px solid #111;font-size:12pt}
+  .ss-next{margin:12px 0 0;padding:8px 10px;border:1px solid #0d5068}
+  .scope-sheet footer{margin:16px 0 0;padding:10px 0 0;border-top:1px solid #999;font-size:9.5pt}.scope-sheet footer p{margin:0 0 6px}
+}

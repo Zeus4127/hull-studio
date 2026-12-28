@@ -15,7 +15,7 @@
 .inr .ph>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;filter:none}
 .inr .ph>.wrap{display:flex;flex-direction:column;justify-content:center;padding-top:26px;padding-bottom:28px;padding-right:40px;position:static}
 .inr .ph .crumb{margin:0 0 4px;color:#fff}.inr .ph .lab{color:#fff}
-.inr .ph h1{font-size:clamp(2.9rem,4.9vw,6rem);line-height:.94;letter-spacing:-.025em;margin:4px 0 16px;color:#fff;max-width:none;text-wrap:balance;text-shadow:none}
+.inr .ph h1,.inr .ph .ph-h{font-size:clamp(2.9rem,4.9vw,6rem);line-height:.94;letter-spacing:-.025em;margin:4px 0 16px;color:#fff;max-width:none;text-wrap:balance;text-shadow:none}
 .inr .ph .wrap>p:not(.crumb){font-size:1.15rem;line-height:1.45;margin:0;color:#fff;max-width:46ch}
 .inr .k-steps3{list-style:none;display:flex;flex-wrap:wrap;gap:0 22px;margin:20px 0 0;padding:0}
 .inr .k-steps3 a,.inr .k-steps3 span{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none!important;border:0!important;padding:0!important;color:#fff!important;font-weight:600;font-size:1rem;box-shadow:none}
@@ -109,7 +109,7 @@
 @media(max-width:860px){
 .inr{--P:18px}.inr main .sec{padding:28px 0}
 .inr .ph{display:flex;flex-direction:column;min-height:0}.inr .ph>picture{order:2;height:min(34svh,300px)}.inr .ph>.wrap{order:1;padding:10px 18px 18px}
-.inr .ph h1{font-size:clamp(2.6rem,12vw,4rem)}.inr .k-steps3{margin-top:10px;gap:0 14px}.inr .k-steps3 a,.inr .k-steps3 span{gap:6px}
+.inr .ph h1,.inr .ph .ph-h{font-size:clamp(2.6rem,12vw,4rem)}.inr .k-steps3{margin-top:10px;gap:0 14px}.inr .k-steps3 a,.inr .k-steps3 span{gap:6px}
 .inr .k-list{display:block}.inr .k-item,.inr .k-item:hover{display:grid;grid-template-columns:104px 1fr;background:none;color:inherit;border-top:1px solid #9aa5b5;border-radius:0;padding:12px 0;column-gap:14px;outline-offset:-2px}
 .inr .k-item img{height:100%;min-height:92px;border-radius:10px;grid-row:1/3}.inr .k-item>span{padding:0}.inr .k-item b{color:inherit;font-size:1.15rem}.inr .k-item small{color:#5d6475;margin-top:2px;line-height:1.35}.inr .k-item em{padding:4px 0 0;color:var(--dk)}
 .inr .in-else .k-ways{grid-template-columns:1fr;gap:14px}
@@ -414,3 +414,60 @@
 @media (min-width:861px){.inr .in-s1 .split>div:not(.pic){padding-block:32px}}
 @media (min-width:861px){.inr .in-s1 .split>.pic{position:relative;align-self:stretch;min-height:clamp(330px,29vw,560px)}.inr .in-s1 .pic img{position:absolute;inset:0;height:100%}}
 @media (max-width:860px){.inr .in-ind .k-card:nth-child(n)>img{height:30vw}}
+/* v22: on phones and tablets the long stacks become swipe rows with the next card peeking in. Same words, same pictures. */
+@media(max-width:860px){
+.inr .k-proof,.inr .steps.s6,.inr .sh-w2{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -18px!important;padding:2px 18px 6px!important;scroll-padding-left:18px}
+.inr .k-proof::-webkit-scrollbar,.inr .steps.s6::-webkit-scrollbar,.inr .sh-w2::-webkit-scrollbar{display:none}
+.inr .k-proof>li,.inr .steps.s6>div,.inr .sh-w2>.sh-wbig{scroll-snap-align:start;flex:0 0 auto;box-sizing:border-box}
+.inr .k-proof>li{width:min(62%,250px);border:0;border-left:3px solid #f3c02f;padding:0 0 0 12px}
+.inr .steps.s6>div{display:block;width:min(74%,290px);background:#fff!important;border:0;border-radius:14px;padding:14px 16px 16px}.inr .steps.s6>div::before{font-size:1.9rem;padding:0;margin:0 0 4px;border:0}
+.inr .sh-w2>.sh-wbig{width:min(86%,430px)}
+.inr .sh-wbig{display:flex;flex-direction:column}.inr .sh-wbig>div{display:flex;flex-direction:column;align-items:stretch;flex:1}.inr .sh-wbig .lab,.inr .sh-wbig h2,.inr .sh-wbig .lead{margin-left:0;margin-right:0}.inr .sh-w2{margin:0!important}.inr .sh-wbig .acts{margin-top:auto;padding-top:10px}
+}
+@media(max-width:860px){
+.inr .in-s3 .pic3 img{flex-basis:42vw;width:42vw}
+.inr .split .ticks{margin:8px 0 2px}.inr .split .ticks li{padding-top:3px;padding-bottom:3px;margin:0}
+.inr.p-services main .sec{padding:20px 0}.inr.p-services main .in-s1{padding-bottom:0}
+.inr .in-s1 .split>div:first-child,.inr .in-s2 .split>div:first-child{position:relative}.inr .in-s1 .split>div>p:has(.more),.inr .in-s2 .split>div>p:has(.more){position:absolute;right:0;top:-4px;margin:0}
+.inr main .in-steps,.inr main .in-spec,.inr main .in-faq{padding:22px 0}
+}
+/* w5-len */
+@media(max-width:860px){
+.inr .in-big h1{font-size:clamp(3rem,13vw,4.6rem)}
+.inr .in-s3 .split>div:first-child,.inr .in-s4 .split>div:first-child{position:relative}
+.inr .in-s4 .ticks li{font-size:1rem}
+.inr .in-s4 .split>div>p:has(.more){margin:0}
+.inr main .sec.in-proof{padding:14px 0 8px}.inr .in-steps .sh,.inr .in-faq .sh{margin-bottom:12px}.inr .in-steps .acts{margin-top:12px}
+.inr .in-spec .split{gap:10px}.inr .in-spec .ticks{margin-bottom:0}.inr .k-search{margin-bottom:8px}
+}
+@media(max-width:700px){
+.inr .in-s3 .pic3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;margin:0;padding:0}
+.inr .in-s3 .pic3 img{width:100%;flex:none}
+.inr .in-s4 .split>div>p:has(.more){position:absolute;right:0;top:-4px}.inr .in-s4 h2{padding-right:9.5rem}
+}
+@media(min-width:701px) and (max-width:860px){
+.inr .in-s1 .split,.inr .in-s2 .split,.inr .in-s3 .split{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:24px!important;align-items:center}
+.inr .in-s1 .split>div>p:has(.more),.inr .in-s2 .split>div>p:has(.more){position:static}
+.inr .in-s1 .pic.lap{margin:0!important;width:100%!important}.inr main .sec.in-s1{padding-bottom:20px}
+.inr .in-s3 .pic3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:visible;margin:0;padding:0}.inr .in-s3 .pic3 img{width:100%;flex:none}
+}
+@media(max-width:860px){.inr .ft{padding-top:16px;padding-bottom:12px}}
+@media(max-width:700px){
+.inr.p-services main .sec,.inr main .in-steps,.inr main .in-spec,.inr main .in-faq{padding-top:14px!important;padding-bottom:14px!important}
+.inr.p-services main .cta{padding-top:10px!important;padding-bottom:10px!important}.inr main .in-proof{padding-top:10px!important;padding-bottom:0!important}.inr .in-steps .sh,.inr .in-faq .sh{margin-bottom:8px!important}.inr .in-steps .acts{margin-top:8px!important}.inr .k-search{margin-bottom:6px!important}.inr .in-s1 .pic.lap{margin-bottom:-14px}
+.inr .in-build .k-build{margin-top:0!important}.inr .in-build .k-breakdown{padding-top:10px!important;padding-bottom:8px!important}
+}
+@media(max-width:700px){.inr.p-how .ph>.wrap,.inr.p-services .ph>.wrap{padding-top:4px!important;padding-bottom:12px!important}}
+/* header photos: the whole picture, at every width */
+@media(max-width:860px){
+html body.inr.p-packages main .ph>picture,html body.inr.p-packages main .ph img.bg{aspect-ratio:2.1;height:auto!important;max-height:none!important}
+html body.inr main .ph.calm:has(+.in-build)>picture,html body.inr main .ph.calm:has(+.in-build) img.bg{aspect-ratio:2.28;height:auto!important;max-height:none!important}
+html body.inr.p-how .ph>picture,html body.inr.p-how .ph img.bg{aspect-ratio:1.74;height:auto!important;max-height:none!important}
+html body.inr.p-work .ph>picture,html body.inr.p-work .ph img.bg{aspect-ratio:1.59;height:auto!important;max-height:none!important}
+}
+@media(min-width:701px) and (max-width:860px){
+html body.inr.p-services .ph>picture,html body.inr.p-services .ph img.bg{aspect-ratio:4/3;height:auto!important;max-height:none!important}
+html body.inr.p-packages .ph>.wrap{padding-top:4px;padding-bottom:12px}html body.inr.p-packages main .sec.lvs{padding-top:16px;padding-bottom:16px}.p-packages .lv-inc{margin-top:8px;padding-top:12px}html body.inr.p-packages main .sec.nx{padding-top:14px;padding-bottom:6px}html body.inr.p-packages main .cta{padding-top:10px;padding-bottom:10px}html body.inr.p-packages main .cmp-sec{padding-top:14px;padding-bottom:14px}
+}
+@media(min-width:1181px){.inr .ph.calm{min-height:calc(60vw/2.28)}html body.inr.p-packages .ph.calm:not(:has(+.in-build)){min-height:calc(60vw/2.1)}}
+@media(max-width:700px){html body.inr.p-packages main .cta{padding-top:10px!important;padding-bottom:10px!important}html body.inr.p-packages main .cmp-sec{padding-top:14px!important;padding-bottom:14px!important}}

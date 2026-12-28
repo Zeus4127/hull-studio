@@ -1,6 +1,9 @@
 /* The brief: picks up the size, level and extras chosen in the price builder. Prices come from levels.js. */
 (function(){var d=document,B=d.getElementById('brief');if(!B||!window.LV)return;
-var P=new URLSearchParams(location.search),E=B.elements,Z=['Small','Medium','Large'],X={staff:['Staff back end',5000],exclusive:['Design exclusive to your trade',1500]},
+var P=new URLSearchParams(location.search),carried=false;
+/* came here another way, for example the menu: pick up the price builder choices saved on this device */
+if(!P.get('level')&&!P.get('size')){try{var K=localStorage.getItem('sh_price_builder_v1');if(K){new URLSearchParams(K).forEach(function(v,k){if(!P.get(k))P.set(k,v)});carried=true}}catch(e){}}
+var E=B.elements,Z=['Small','Medium','Large'],X={staff:['Staff back end',5000],exclusive:['Design exclusive to your trade',1500]},
 A=function(n){return 'A$'+Math.round(n).toLocaleString('en-AU')},list=function(k){return (P.get(k)||'').split('.').filter(Boolean)},
 L0=/^[1-5]$/.test(P.get('level')||'')?+P.get('level'):0,size0=Z.indexOf(P.get('size'))>=0?P.get('size'):'',
 adds=list('add').filter(function(i){return L0&&/^[0-3]$/.test(i)&&(LV.a[L0]||[])[+i]}).map(Number),more=list('more').filter(function(k){return X.hasOwnProperty(k)}),up0=P.get('upkeep')==='yes',upkeep=P.get('upkeep')!=='no',
@@ -10,15 +13,16 @@ app=LV.a[4].map(function(x){return x.n}).indexOf('Phone app'),want=L0===4&&adds.
 sure=!!L0,pick=function(n){var r=B.querySelector('[name='+n+']:checked');return r?r.value:''};
 if(L0)B.querySelector('[name=tier][value=level-'+L0+']').checked=true;
 if(size0)B.querySelector('[name=size][value='+size0+']').checked=true;
+var w0=(P.get('Website')||'').trim();if(w0&&E.domain&&!E.domain.value)E.domain.value=w0;
 function now(){var l=+pick('tier').slice(-1),s=pick('size'),a=(l===L0?adds.filter(function(i){return !(l===4&&i===app)}):[]).map(function(i){return LV.a[l][i]}),z=Z.indexOf(s),o={size:s,addons:a.map(function(x){return x.n}),extras:more.map(function(k){return X[k][0]}),upkeep:upkeep};if(design)o.design={code:design,name:T[m[1]]+', '+Y[m[2]]};
 if(l===4&&E.app.checked)a=a.concat(LV.a[4][app]);
 if(z>=0){var b=LV.b[s][l-1],u=LV.u[s][l-1];a.forEach(function(x){b+=x.b[z];u+=x.u[z]});more.forEach(function(k){b+=X[k][1]});o.estimate={build:'from '+A(b),upkeep:upkeep?'from '+A(u)+' a year':'not included'}}return o}
 function line(t,v){var p=d.createElement('p'),b=d.createElement('b');b.textContent=t+' ';p.append(b,v);return p}
 function draw(){var l=+pick('tier').slice(-1),o;E.app.disabled=l!==4;E.app.checked=l===5||(l===4&&want);lab.textContent=l===5?'Phone app, included':l===4?'Add the phone app':'Phone app, from Level 4';
-o=now();box.textContent='';if(o.design)box.appendChild(line('Design you picked:',o.design.name));if(o.addons.length)box.appendChild(line('Add-ons:',o.addons.join(', ')));if(o.extras.length)box.appendChild(line('Extras:',o.extras.join(', ')));
+o=now();box.textContent='';if(carried)box.appendChild(line('Carried over:','your price builder choices, saved on this device. Change anything you like.'));if(o.design)box.appendChild(line('Design you picked:',o.design.name));if(o.addons.length)box.appendChild(line('Add-ons:',o.addons.join(', ')));if(o.extras.length)box.appendChild(line('Extras:',o.extras.join(', ')));
 box.appendChild(o.estimate?line('Starting price:',o.estimate.build+', nothing added for GST. Upkeep '+o.estimate.upkeep+'.'):line('Starting price:','pick a size to see it.'));
 if(L0&&l!==L0&&adds.filter(function(i){return !(L0===4&&i===app)}).length)box.appendChild(line('Note:','the add-ons you chose go with Level '+L0+', so they are left out here.'));
 var i=l===L0?adds.filter(function(x){return !(l===4&&x===app)}):[];if(l===4&&E.app.checked)i=i.concat(app);
-var bp=[];if(sure)bp.push('level='+l);if(o.size)bp.push('size='+o.size);if(i.length)bp.push('add='+i.sort().join('.'));if(more.length)bp.push('more='+more.join('.'));if(up0)bp.push('upkeep=yes');else if(!upkeep)bp.push('upkeep=no');if(design)bp.push('design='+design);if(back)back.href='price-builder.html'+(bp.length?'?'+bp.join('&'):'')}
+var bp=[];if(sure)bp.push('level='+l);if(o.size)bp.push('size='+o.size);if(i.length)bp.push('add='+i.sort().join('.'));if(more.length)bp.push('more='+more.join('.'));if(up0)bp.push('upkeep=yes');else if(!upkeep)bp.push('upkeep=no');if(design)bp.push('design='+design);var domNow=E.domain&&E.domain.value.trim();if(domNow)bp.push('Website='+encodeURIComponent(domNow));if(back)back.href='price-builder.html'+(bp.length?'?'+bp.join('&'):'')}
 B.addEventListener('change',function(e){if(e.target.name==='tier')sure=true;if(e.target===E.app)want=E.app.checked;if(/^(app|tier|size)$/.test(e.target.name))draw()});
 window.briefWants=now;draw();addEventListener('pageshow',function(){if(pick('tier')!=='level-1')sure=true;if(pick('tier')==='level-4')want=E.app.checked;draw()})})();

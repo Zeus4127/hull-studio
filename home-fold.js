@@ -1,26 +1,20 @@
-/* Home fold-away drawers: keep swipe arrows in sync and auto-open #designs on anchor navigation */
+/* Fold-away sections: keep swipe arrows in step, and open the right one when a link points at it */
 (function () {
-  var folds = [].slice.call(document.querySelectorAll('.hm-fold'));
-  if (!folds.length) return;
-  folds.forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (d.open) {
-        try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-      }
-    });
+  var d = document;
+  [].forEach.call(d.querySelectorAll('main details'), function (x) {
+    x.addEventListener('toggle', function () { if (x.open) try { window.dispatchEvent(new Event('resize')); } catch (e) {} });
   });
-  function openDesigns() {
-    var wh = document.getElementById('wh-fold');
-    if (wh && !wh.open) {
-      wh.open = true;
-      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-    }
+  function openAt(hash) {
+    var id = (/^#([\w-]+)$/.exec(hash) || [])[1], el = id && d.getElementById(id);
+    if (!el) return;
+    var x = el.tagName === 'DETAILS' ? el : el.querySelector('details');
+    if (!x || x.open) return;
+    x.open = true;
+    el.scrollIntoView();
   }
-  if (location.hash === '#designs') openDesigns();
-  window.addEventListener('hashchange', function () {
-    if (location.hash === '#designs') openDesigns();
-  });
-  [].forEach.call(document.querySelectorAll('a[href$="#designs"]'), function (a) {
-    a.addEventListener('click', openDesigns);
+  openAt(location.hash);
+  window.addEventListener('hashchange', function () { openAt(location.hash); });
+  [].forEach.call(d.querySelectorAll('a[href*="#"]'), function (a) {
+    a.addEventListener('click', function () { if (a.pathname === location.pathname) openAt(a.hash); });
   });
 })();

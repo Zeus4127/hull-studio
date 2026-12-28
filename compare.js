@@ -1,275 +1,196 @@
-/* Studio Hull — Interactive "Compare Any 2 Levels" Pay-the-Difference Matrix.
-   Reads live prices directly from window.LV (levels.js): AUD, nothing added for GST. */
+/* Studio Hull: "Compare any 2 levels" and "12-month cost", on Packages and the price builder.
+   Every price is read from levels.js (LV). Australian dollars, nothing added for GST. */
 (function () {
-  var root = document.getElementById('cmpApp');
-  if (!root || !window.LV) return;
+  'use strict';
+  var d = document, LV = window.LV;
+  var root = d.getElementById('cmpApp'), cost = d.getElementById('costApp');
+  if (!LV || !(root || cost)) return;
 
-  var LV = window.LV;
   var SIZES = ['Small', 'Medium', 'Large'];
-  var META = [
-    { level: 1, name: 'Refresh', tag: 'Level 1', desc: 'Your current site, brought up to date.' },
-    { level: 2, name: 'Remake', tag: 'Level 2', badge: 'Best pick', desc: 'A new site that brings in enquiries.' },
-    { level: 3, name: 'Premium', tag: 'Level 3', desc: 'Your own photos, with live booking.' },
-    { level: 4, name: 'Signature', tag: 'Level 4', desc: 'Tools nobody else in your trade has.' },
-    { level: 5, name: 'Flagship', tag: 'Level 5', desc: 'The lot, from 4K film to a phone app.' }
-  ];
-
-  /* Exact verified Studio Hull deliverables from packages.html & levels.js */
+  var DESC = ['Your current site, brought up to date.', 'A new site that brings in enquiries.', 'Your own photos, with live booking.',
+    'Tools nobody else in your trade has.', 'The lot, from 4K film to a phone app.'];
+  /* What each level adds: the same list as Packages and levels.js */
   var FEATURES = [
-    { tier: 1, name: 'Your current site, refreshed' },
-    { tier: 1, name: 'A simple owner area' },
-    { tier: 2, name: 'New design and page layout (5 pages to start)' },
-    { tier: 2, name: 'Quote or booking request tool' },
-    { tier: 2, name: 'Real reviews, numbers, work and people' },
-    { tier: 2, name: 'Speed, easy-access, phone-ready & offline-ready tune-up' },
-    { tier: 3, name: 'Own photos or film' },
-    { tier: 3, name: 'More pages (up to 15 pages)' },
-    { tier: 3, name: 'Live booking (replaces the Level 2 request tool)' },
-    { tier: 3, name: 'You manage bookings and edit your own pages' },
-    { tier: 4, name: 'A tool made only for you' },
-    { tier: 4, name: '2 to 3 more working tools (e.g. finished-jobs map by suburb)' },
-    { tier: 4, name: 'Video and movement through the site' },
-    { tier: 4, name: 'You edit the new tools and video' },
-    { tier: 5, name: 'Professional 4K shoot of your place' },
-    { tier: 5, name: 'Phone app (Android app + iPhone home screen page)' },
-    { tier: 5, name: '3D scan or walk-through of your place' },
-    { tier: 5, name: '3D animated opening scene' }
-  ];
+    [1, 'Your current site, refreshed'], [1, 'A simple owner area'],
+    [2, 'New design and page layout (5 pages to start)'], [2, 'Quote or booking request tool'],
+    [2, 'Real reviews, numbers, work and people'], [2, 'Speed and easy-access tune-up'],
+    [3, 'Own photos or film'], [3, 'More pages (up to 15)'],
+    [3, 'Live booking (replaces the Level 2 request tool)'], [3, 'You manage bookings and edit your own pages'],
+    [4, 'A tool made only for you'], [4, '2 to 3 more working tools, such as a finished-jobs map'],
+    [4, 'Video and movement through the site'], [4, 'You edit the new tools and video'],
+    [5, 'Professional 4K shoot of your place'], [5, 'Phone app (Android, plus the iPhone home screen page)'],
+    [5, '3D scan or walk-through of your place'], [5, '3D animated opening scene']
+  ].map(function (f) { return { tier: f[0], name: f[1] }; });
+  window.SHFeatures = FEATURES;
 
-  var state = { size: 'Small', a: 2, b: 3, filter: 'all' };
+  function A(n) { return 'A$' + Math.round(n).toLocaleString('en-AU'); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function read(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function smooth() { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+  function level(n) { return 'Level ' + n + ' ' + LV.n[n - 1]; }
+  var builder = !!d.getElementById('lvSum');
 
-  var selA = document.getElementById('cmpA');
-  var selB = document.getElementById('cmpB');
-  var swapBtn = document.getElementById('cmpSwap');
-  var diffBox = document.getElementById('cmpDiff');
-  var cardsBox = document.getElementById('cmpCards');
-  var thA = document.getElementById('cmpThA');
-  var thB = document.getElementById('cmpThB');
-  var tbody = document.getElementById('cmpTbody');
-  var fold = document.getElementById('compare-fold');
+  /* ------------------------------------------------------------ Compare any 2 levels */
+  if (root) (function () {
+    var KEY = 'sh_compare_v1';
+    var state = { a: 2, b: 3, size: 'Small', diff: false };
+    var fold = root.closest('details');
+    var line = d.getElementById('cmpLine');
 
-  function fmt(n) {
-    return 'A$' + Math.round(n).toLocaleString('en-AU');
-  }
-
-  function activePageSize() {
-    var btn = document.querySelector('#levels .lv-z button[aria-pressed="true"]');
-    var z = btn && btn.dataset.z;
-    return SIZES.indexOf(z) >= 0 ? z : 'Small';
-  }
-
-  function esc(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function updatePresetButtons() {
-    [].forEach.call(root.querySelectorAll('.cmp-chip[data-pair]'), function (btn) {
-      var parts = btn.dataset.pair.split('-');
-      var on = (+parts[0] === state.a && +parts[1] === state.b);
-      btn.setAttribute('aria-pressed', String(on));
-    });
-  }
-
-  function updateFilterButtons() {
-    [].forEach.call(root.querySelectorAll('.cmp-filter button[data-f]'), function (btn) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.f === state.filter));
-    });
-  }
-
-  function render() {
-    var a = state.a;
-    var b = state.b;
-    var z = state.size;
-    var mA = META[a - 1];
-    var mB = META[b - 1];
-    var pA = LV.b[z][a - 1];
-    var pB = LV.b[z][b - 1];
-    var uA = LV.u[z][a - 1];
-    var uB = LV.u[z][b - 1];
-    var diffP = pB - pA;
-    var diffU = uB - uA;
-    var hi = Math.max(a, b);
-    var lo = Math.min(a, b);
-    var gained = FEATURES.filter(function (f) { return f.tier > lo && f.tier <= hi; }).length;
-
-    selA.value = String(a);
-    selB.value = String(b);
-    updatePresetButtons();
-    updateFilterButtons();
-
-    /* 1. Pay-the-difference summary banner */
-    if (a === b) {
-      diffBox.innerHTML =
-        '<div class="cmp-diff-main">' +
-          '<span class="cmp-diff-kicker">Same level selected</span>' +
-          '<p class="cmp-diff-title">Level ' + a + ' ' + esc(mA.name) + ' (' + esc(z) + ' business)</p>' +
-          '<p class="cmp-diff-note">Pick two different levels above to see the exact pay-the-difference upgrade cost and extra deliverables.</p>' +
-        '</div>' +
-        '<div class="cmp-stat"><small>Starting price</small><b>' + fmt(pA) + '</b><span>Nothing added for GST</span></div>' +
-        '<div class="cmp-stat"><small>Optional upkeep</small><b>' + fmt(uA) + '/yr</b><span>Cancel with 30 days notice</span></div>';
-    } else if (diffP > 0) {
-      diffBox.innerHTML =
-        '<div class="cmp-diff-main">' +
-          '<span class="cmp-diff-kicker">Pay-the-difference upgrade · ' + esc(z) + ' business</span>' +
-          '<p class="cmp-diff-title">Step up from Level ' + a + ' ' + esc(mA.name) + ' to Level ' + b + ' ' + esc(mB.name) + '</p>' +
-          '<p class="cmp-diff-note">Start at Level ' + a + ' (' + fmt(pA) + ') now and upgrade to Level ' + b + ' later for <strong>' + fmt(diffP) + '</strong> — you only pay the difference, with nothing added for GST.</p>' +
-        '</div>' +
-        '<div class="cmp-stat"><small>Pay the difference</small><b>+' + fmt(diffP) + '</b><span>' + fmt(pA) + ' → ' + fmt(pB) + ' · no GST added</span></div>' +
-        '<div class="cmp-stat"><small>What you unlock</small><b>+' + gained + ' upgrades</b><span>Upkeep +' + fmt(diffU) + '/yr (optional)</span></div>';
-    } else {
-      var absP = Math.abs(diffP);
-      var absU = Math.abs(diffU);
-      diffBox.innerHTML =
-        '<div class="cmp-diff-main">' +
-          '<span class="cmp-diff-kicker">Lower starting cost · ' + esc(z) + ' business</span>' +
-          '<p class="cmp-diff-title">Start at Level ' + b + ' ' + esc(mB.name) + ' instead of Level ' + a + ' ' + esc(mA.name) + '</p>' +
-          '<p class="cmp-diff-note">Save <strong>' + fmt(absP) + '</strong> up front (nothing added for GST). You can still move up to Level ' + a + ' later and only pay that ' + fmt(absP) + ' difference.</p>' +
-        '</div>' +
-        '<div class="cmp-stat"><small>Up-front difference</small><b>Save ' + fmt(absP) + '</b><span>' + fmt(pB) + ' vs ' + fmt(pA) + ' · no GST added</span></div>' +
-        '<div class="cmp-stat"><small>Upgrade path open</small><b>' + gained + ' extras later</b><span>Upkeep ' + fmt(absU) + '/yr less (optional)</span></div>';
-    }
-
-    /* 2. Side-by-side level summary cards with 1-click Price Builder prefill */
-    function cardHtml(m, price, upkeep, roleLabel, isTarget) {
-      var half = fmt(price / 2);
-      var url = 'price-builder.html?level=' + m.level + '&size=' + encodeURIComponent(z);
-      return (
-        '<article class="cmp-card' + (isTarget ? ' is-target' : '') + '">' +
-          '<div class="cmp-card-top">' +
-            '<span class="cmp-card-tag">' + esc(m.tag) + ' · ' + esc(z) + '</span>' +
-            '<span class="cmp-card-badge">' + esc(roleLabel) + '</span>' +
-          '</div>' +
-          '<h3>' + esc(m.name) + '</h3>' +
-          '<p class="cmp-card-price">from <b>' + fmt(price) + '</b></p>' +
-          '<p class="cmp-card-meta">' + half + ' to start · ' + half + ' at launch · nothing added for GST<br>' + fmt(upkeep) + ' a year upkeep (optional)</p>' +
-          '<p class="cmp-card-desc">' + esc(m.desc) + '</p>' +
-          '<div class="cmp-card-cta"><a class="btn" href="' + url + '">Start with Level ' + m.level + ' in Price Builder &#8594;</a></div>' +
-        '</article>'
-      );
-    }
-
-    var roleA = a === b ? 'Selected level' : (a < b ? 'Starting level' : 'Higher level');
-    var roleB = a === b ? 'Selected level' : (b > a ? 'Target upgrade' : 'Lower start');
-    cardsBox.innerHTML =
-      cardHtml(mA, pA, uA, roleA, a > b) +
-      cardHtml(mB, pB, uB, roleB, b >= a);
-
-    /* 3. Deliverables matrix */
-    var colLabelA = 'Level ' + a + ' ' + mA.name;
-    var colLabelB = 'Level ' + b + ' ' + mB.name;
-    thA.textContent = colLabelA;
-    thB.textContent = colLabelB;
-
-    var rows = FEATURES.filter(function (f) {
-      if (f.tier > hi) return false;
-      if (state.filter === 'diff') return f.tier > lo && f.tier <= hi;
+    /* "2-4-Medium", used in the address (#compare=2-4-Medium) and saved on this device */
+    function parse(s) {
+      var m = /^([1-5])-([1-5])-(Small|Medium|Large)$/.exec(s || '');
+      if (!m) return false;
+      state.a = +m[1]; state.b = +m[2]; state.size = m[3];
       return true;
-    });
+    }
+    function code() { return state.a + '-' + state.b + '-' + state.size; }
+    function fromHash() { var m = /^#compare=(.+)$/.exec(location.hash); return m ? parse(m[1]) : false; }
 
-    if (!rows.length) {
-      tbody.innerHTML = '<tr class="cmp-empty-row"><td colspan="3">Both pickers are on Level ' + a + ' — choose two different levels to compare differences.</td></tr>';
-      return;
+    function options(n) {
+      return LV.n.map(function (name, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === n ? ' selected' : '') + '>Level ' + (i + 1) + ' ' + name + '</option>'; }).join('');
+    }
+    root.innerHTML =
+      '<div class="cmp-controls"><div class="cmp-pickers">' +
+        '<div class="cmp-field"><label for="cmpA">What you have, or start with</label><select id="cmpA">' + options(2) + '</select></div>' +
+        '<button type="button" class="cmp-swap" id="cmpSwap" aria-label="Swap the two levels">&#8644;</button>' +
+        '<div class="cmp-field"><label for="cmpB">What you would move to</label><select id="cmpB">' + options(3) + '</select></div>' +
+      '</div><div class="cmp-size-wrap"><span class="cmp-size-label" id="cmpSizeLab">Size of your business</span>' +
+        '<div class="cmp-size" role="group" aria-labelledby="cmpSizeLab">' + SIZES.map(function (z) { return '<button type="button" data-size="' + z + '">' + z + '</button>'; }).join('') + '</div>' +
+      '</div></div>' +
+      '<div class="cmp-diff" id="cmpDiff" aria-live="polite"></div>' +
+      '<div class="cmp-matrix-wrap"><div class="cmp-matrix-head"><h3>What you get, side by side</h3>' +
+        '<label class="cmp-only"><input type="checkbox" id="cmpOnly"> Differences only</label></div>' +
+        '<table class="cmp-table"><thead id="cmpHead"></thead><tbody id="cmpBody"></tbody></table></div>' +
+      '<p class="cmp-foot-note">Australian dollars, with nothing added for GST. Move up any time: you pay the new level price minus what you have already paid. Half to start, half at launch. Upkeep is yearly and optional.</p>';
+
+    var selA = d.getElementById('cmpA'), selB = d.getElementById('cmpB'), diff = d.getElementById('cmpDiff');
+
+    function render() {
+      var a = state.a, b = state.b, z = state.size, lo = Math.min(a, b), hi = Math.max(a, b);
+      var pLo = LV.b[z][lo - 1], pHi = LV.b[z][hi - 1], gap = pHi - pLo;
+      var more = FEATURES.filter(function (f) { return f.tier > lo && f.tier <= hi; }).length;
+      selA.value = a; selB.value = b;
+      [].forEach.call(root.querySelectorAll('[data-size]'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.size === z)); });
+
+      if (a === b) {
+        diff.innerHTML = '<div class="cmp-sum1"><small>Same level picked twice</small><p class="cmp-big">' + A(pLo) + '</p><p>Pick two different levels to see what it costs to move up.</p></div>';
+      } else {
+        diff.innerHTML =
+          '<div class="cmp-sum1"><small>' + (b > a ? 'Pay only the difference' : 'Start lower and save now') + '</small>' +
+            '<p class="cmp-big">' + A(gap) + '</p>' +
+            '<p>' + (b > a ? 'To move from ' + level(a) + ' up to ' + level(b) + ' later.' : 'Less to start at ' + level(b) + ' instead of ' + level(a) + '. Move up later for the same ' + A(gap) + '.') + '</p></div>' +
+          '<dl class="cmp-eq"><div><dt>' + level(hi) + '</dt><dd>' + A(pHi) + '</dd></div>' +
+            '<div><dt>Less ' + level(lo) + ', already paid</dt><dd>&minus; ' + A(pLo) + '</dd></div>' +
+            '<div class="cmp-eq-t"><dt>The difference</dt><dd>' + A(gap) + '</dd></div></dl>' +
+          '<div class="cmp-next"><p><b>' + more + ' more things</b> in ' + level(hi) + '. Optional upkeep goes from ' + A(LV.u[z][lo - 1]) + ' to ' + A(LV.u[z][hi - 1]) + ' a year.</p></div>';
+      }
+
+      d.getElementById('cmpHead').innerHTML = '<tr><th scope="col">What you get</th>' + [a, b].map(function (n) {
+        return '<th scope="col"><span>' + level(n) + '</span><b>' + A(LV.b[z][n - 1]) + '</b></th>';
+      }).join('') + '</tr>';
+      d.getElementById('cmpBody').innerHTML = FEATURES.filter(function (f) { return f.tier <= hi && (!state.diff || f.tier > lo); }).map(function (f) {
+        return '<tr' + (f.tier > lo ? ' class="is-gain"' : '') + '><th scope="row">' + esc(f.name) + '</th>' + [a, b].map(function (n) {
+          return f.tier <= n ? '<td class="yes"><i aria-hidden="true">&#10003;</i><span class="vh">Yes</span></td>' : '<td class="no"><i aria-hidden="true">&ndash;</i><span class="vh">No</span></td>';
+        }).join('') + '</tr>';
+      }).join('') + '<tr class="cmp-use"><th scope="row"><span class="vh">Choose a level</span></th>' + (a === b ? [a] : [a, b]).map(function (n) {
+        return '<td' + (a === b ? ' colspan="2"' : '') + '><a class="btn" data-use="' + n + '" href="price-builder.html?level=' + n + '&amp;size=' + z + '">Pick Level ' + n + '</a></td>';
+      }).join('') + '</tr>';
+
+      if (line) line.innerHTML = a === b ? level(a) + ': <b>' + A(pLo) + '</b>' : 'Level ' + lo + ' to ' + hi + ': pay <b>' + A(gap) + '</b> more';
     }
 
-    tbody.innerHTML = rows.map(function (f) {
-      var inA = f.tier <= a;
-      var inB = f.tier <= b;
-      var isGain = inA !== inB;
-      var badgeA = inA
-        ? (inB ? '<span class="cmp-pill yes">&#10003; Included</span>' : '<span class="cmp-pill new">&#9733; Added in Lv ' + f.tier + '</span>')
-        : '<span class="cmp-pill no">&#8212; Not in Lv ' + a + '</span>';
-      var badgeB = inB
-        ? (inA ? '<span class="cmp-pill yes">&#10003; Included</span>' : '<span class="cmp-pill new">&#9733; Added in Lv ' + f.tier + '</span>')
-        : '<span class="cmp-pill no">&#8212; Not in Lv ' + b + '</span>';
-
-      return (
-        '<tr' + (isGain ? ' class="is-gain"' : '') + '>' +
-          '<td><span class="cmp-feat-name">' + esc(f.name) + '</span><span class="cmp-feat-tier">Introduced at Level ' + f.tier + ' (' + esc(META[f.tier - 1].name) + ')</span></td>' +
-          '<td data-col="' + esc(colLabelA) + '">' + badgeA + '</td>' +
-          '<td data-col="' + esc(colLabelB) + '">' + badgeB + '</td>' +
-        '</tr>'
-      );
-    }).join('');
-  }
-
-  /* Bind controls */
-  selA.addEventListener('change', function () {
-    state.a = +selA.value;
-    render();
-  });
-  selB.addEventListener('change', function () {
-    state.b = +selB.value;
-    render();
-  });
-  swapBtn.addEventListener('click', function () {
-    var tmp = state.a;
-    state.a = state.b;
-    state.b = tmp;
-    render();
-  });
-
-  [].forEach.call(root.querySelectorAll('.cmp-chip[data-pair]'), function (btn) {
-    btn.addEventListener('click', function () {
-      var parts = btn.dataset.pair.split('-');
-      state.a = +parts[0];
-      state.b = +parts[1];
+    /* a choice made here: keep it in the address and on this device */
+    function chose() {
+      write(KEY, code());
+      try { history.replaceState(history.state, '', location.pathname + location.search + '#compare=' + code()); } catch (e) {}
       render();
-    });
-  });
+    }
+    /* one business has one size: the big size buttons on the page follow */
+    function pageSize(z) {
+      var x = d.querySelector('.lv-z button[data-z="' + z + '"]');
+      if (x && x.getAttribute('aria-pressed') !== 'true') x.click();
+    }
 
-  [].forEach.call(root.querySelectorAll('.cmp-filter button[data-f]'), function (btn) {
-    btn.addEventListener('click', function () {
-      state.filter = btn.dataset.f;
-      render();
-    });
-  });
-
-  /* Two-way sync with ALL .lv-z size buttons on packages.html */
-  [].forEach.call(document.querySelectorAll('.lv-z button[data-z]'), function (btn) {
-    btn.addEventListener('click', function () {
-      var z = btn.dataset.z;
-      if (SIZES.indexOf(z) >= 0) {
-        state.size = z;
-        render();
+    selA.addEventListener('change', function () { state.a = +selA.value; chose(); });
+    selB.addEventListener('change', function () { state.b = +selB.value; chose(); });
+    d.getElementById('cmpSwap').addEventListener('click', function () { var t = state.a; state.a = state.b; state.b = t; chose(); });
+    d.getElementById('cmpOnly').addEventListener('change', function (e) { state.diff = e.target.checked; render(); });
+    root.addEventListener('click', function (e) {
+      var s = e.target.closest('[data-size]'), u = e.target.closest('[data-use]');
+      if (s) { state.size = s.dataset.size; pageSize(state.size); chose(); }
+      if (u && builder) {
+        var r = d.querySelector('input[name=kl][value="' + u.dataset.use + '"]');
+        e.preventDefault();
+        pageSize(state.size);
+        r.checked = true;
+        r.dispatchEvent(new Event('change', { bubbles: true }));
+        d.querySelector('.in-build').scrollIntoView({ behavior: smooth() });
+        r.focus({ preventScroll: true });
       }
     });
-  });
+    [].forEach.call(d.querySelectorAll('.lv-z button[data-z]'), function (x) {
+      x.addEventListener('click', function () { if (state.size !== x.dataset.z) { state.size = x.dataset.z; write(KEY, code()); render(); } });
+    });
 
-  /* Open #compare-fold automatically when arriving via #compare or clicking anchor */
-  function openCompare(scrollToIt) {
-    if (fold && !fold.open) fold.open = true;
-    if (scrollToIt) {
-      var sec = document.getElementById('compare');
-      if (sec) sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    function open(scroll) {
+      if (fold) fold.open = true;
+      if (scroll) (d.getElementById('compare') || root).scrollIntoView({ behavior: smooth() });
     }
-  }
+    addEventListener('hashchange', function () { if (fromHash()) { render(); pageSize(state.size); } if (/^#compare/.test(location.hash)) open(true); });
+    [].forEach.call(d.querySelectorAll('a[href$="#compare"]'), function (a) {
+      a.addEventListener('click', function (e) { if (a.pathname === location.pathname) { e.preventDefault(); open(true); } });
+    });
 
-  if (location.hash === '#compare') openCompare(false);
-  window.addEventListener('hashchange', function () {
-    if (location.hash === '#compare') openCompare(false);
-  });
-  [].forEach.call(document.querySelectorAll('a[href$="#compare"]'), function (a) {
-    a.addEventListener('click', function () { openCompare(true); });
-  });
+    /* start: old links (?a=2&b=4&size=Medium), then the address, then this device, then the level picked in the builder */
+    var P = new URLSearchParams(location.search), pick = window.SHPick, lastPick = pick ? pick.level + pick.size : '';
+    if (!parse(P.get('a') + '-' + P.get('b') + '-' + (P.get('size') || 'Small')) && !fromHash() && !parse(read(KEY)) && pick) { state.a = Math.min(4, pick.level); state.b = state.a + 1; }
+    if (pick) state.size = pick.size;
+    else if (!builder) pageSize(state.size);
+    render();
+    if (/^#compare/.test(location.hash)) { open(false); setTimeout(function () { open(true); }, 60); }
+    /* a new pick in the builder becomes the "start with" side */
+    d.addEventListener('sh:pick', function (e) {
+      var p = e.detail, k = p ? p.level + p.size : '';
+      if (!p || k === lastPick) return;
+      lastPick = k; state.size = p.size;
+      if (p.level !== state.b || state.a >= state.b) { state.a = Math.min(4, p.level); if (state.b <= state.a) state.b = state.a + 1; }
+      write(KEY, code());
+      render();
+    });
+  })();
 
-  /* Support optional query params ?a=2&b=4&size=Medium on packages.html#compare */
-  var P = new URLSearchParams(location.search);
-  var qA = P.get('a');
-  var qB = P.get('b');
-  var qZ = P.get('size');
-  if (/^[1-5]$/.test(qA || '')) state.a = +qA;
-  if (/^[1-5]$/.test(qB || '')) state.b = +qB;
-  if (SIZES.indexOf(qZ) >= 0) {
-    state.size = qZ;
-    var matchBtn = document.querySelector('#levels .lv-z button[data-z="' + qZ + '"]');
-    if (matchBtn) matchBtn.click();
-  } else {
-    state.size = activePageSize();
-  }
-
-  render();
+  /* ------------------------------------------------------------ 12-month cost */
+  if (cost) (function () {
+    var KEY = 'sh_retainer_v1', line = d.getElementById('costLine'), saved = parseInt(read(KEY), 10);
+    var fee = saved >= 0 && saved <= 5000 ? saved : 250;
+    cost.innerHTML =
+      '<div class="cost-set"><label for="costFee">Monthly fee to compare with</label><span class="cost-in"><i aria-hidden="true">A$</i><input id="costFee" type="number" inputmode="numeric" min="0" max="5000" step="10" value="' + fee + '"><i>a month</i></span>' +
+        '<p>A$250 is an example of a monthly website retainer, not a quote from any company. Type in what you pay now.</p></div>' +
+      '<table class="cost-t"><caption id="costCap"></caption><thead><tr><th scope="col">First 12 months</th><th scope="col">Monthly retainer</th><th scope="col">Studio Hull</th></tr></thead><tbody id="costBody"></tbody></table>' +
+      '<p class="cmp-foot-note">Both sides use the same build price, to keep it fair. A retainer may include work that ours does not, so check what yours covers. A$0 is for hosting the website files on a free plan, in your own account. Your web address is a separate yearly fee either way. Live booking, a lot of video or a staff back end can add a running cost: we tell you before you choose.</p>';
+    var input = d.getElementById('costFee');
+    function render() {
+      var p = window.SHPick, ex = p || { level: 2, size: 'Small', build: LV.b.Small[1], upkeep: LV.u.Small[1], care: false };
+      var them = fee * 12, us = ex.care ? ex.upkeep : 0, gap = them - us;
+      d.getElementById('costCap').textContent = (p ? 'Your pick: ' : 'Example: ') + level(ex.level) + ', ' + ex.size.toLowerCase() + ' business' + (p ? '' : '. Pick a size and level above to see yours.');
+      d.getElementById('costBody').innerHTML = [
+        ['Build', A(ex.build), A(ex.build)],
+        ['Hosting or retainer, 12 months', A(them), A(0)],
+        ['Yearly upkeep' + (ex.care ? '' : ' (optional, from ' + A(ex.upkeep) + ')'), 'In the fee', ex.care ? A(ex.upkeep) : 'Not picked']
+      ].map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') +
+        '<tr class="cost-total"><th scope="row">12-month total</th><td>' + A(ex.build + them) + '</td><td>' + A(ex.build + us) + '</td></tr>' +
+        '<tr class="cost-gap"><th scope="row">The difference</th><td colspan="2">' + (gap === 0 ? 'The same' : A(Math.abs(gap)) + (gap > 0 ? ' less with Studio Hull' : ' more with Studio Hull')) + '</td></tr>';
+      if (line) line.innerHTML = 'Hosting: <b>A$0</b> a month, not <b>' + A(fee) + '</b>';
+    }
+    input.addEventListener('input', function () {
+      var n = parseInt(input.value, 10);
+      if (!(n >= 0 && n <= 5000)) return;
+      fee = n; write(KEY, String(n)); render();
+    });
+    input.addEventListener('blur', function () { input.value = fee; });
+    d.addEventListener('sh:pick', render);
+    render();
+  })();
 })();

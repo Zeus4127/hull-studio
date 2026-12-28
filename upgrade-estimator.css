@@ -1,0 +1,569 @@
+/* Studio Hull — URL Upgrade Tier & Backend Estimator + Backbone Modular Block Showcase.
+   Strictly preserves Studio Hull's teal (#0d5068 / #093647) & yellow (#f3c02f) palette.
+   Zero red hero accents, zero purple/pink, clean @media print A4 monochrome scope sheet. */
+
+.ue-sec {
+  padding: 28px 0 32px;
+  background: #eef3f4;
+  color: #14272f;
+}
+.ue-card {
+  background: #fff;
+  border: 1px solid #cddbe0;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 26px rgba(10, 58, 76, 0.08);
+}
+.ue-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ue-kicker {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #e1f2ef;
+  color: #0d5068;
+  font: 700 16px/1.25 Inter, sans-serif;
+}
+.ue-head h1,
+.ue-head h2 {
+  margin: 0 0 4px;
+  color: #0d5068;
+  font: 700 clamp(1.55rem, 2.5vw, 2.2rem)/1.12 Fraunces, Georgia, serif;
+}
+.ue-head h1 em,
+.ue-head h2 em {
+  font-style: italic;
+  color: #093647;
+}
+.ue-head p {
+  margin: 0;
+  color: #4b5f67;
+  font-size: 16px;
+  max-width: 66ch;
+}
+.ue-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
+  gap: 20px 24px;
+  align-items: start;
+}
+.ue-step {
+  margin-bottom: 16px;
+}
+.ue-step:last-child {
+  margin-bottom: 0;
+}
+.ue-lab {
+  display: block;
+  margin: 0 0 8px;
+  font: 700 16px/1.25 Inter, sans-serif;
+  color: #0d5068;
+}
+.ue-url-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ue-url-in {
+  flex: 1 1 260px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid #b5c8cf;
+  border-radius: 12px;
+  background: #fff;
+  color: #14272f;
+  font: 600 16px/1.3 Inter, sans-serif;
+}
+.ue-url-in:focus-visible {
+  outline: 3px solid #f3c02f;
+  border-color: #0d5068;
+}
+.ue-url-note {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #4b5f67;
+}
+
+/* Tier Selector */
+.ue-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ue-tier {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd9de;
+  background: #f7fafb;
+  color: #14272f;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.ue-tier:hover {
+  border-color: #0d5068;
+}
+.ue-tier[aria-pressed="true"] {
+  background: #0d5068;
+  border-color: #0d5068;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(13, 80, 104, 0.2);
+}
+.ue-tier-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #d6e6eb;
+  color: #0d5068;
+  font: 700 16px/1.25 Inter, sans-serif;
+}
+.ue-tier[aria-pressed="true"] .ue-tier-tag {
+  background: #f3c02f;
+  color: #14272f;
+}
+.ue-tier b {
+  font: 700 17px/1.2 Fraunces, Georgia, serif;
+}
+.ue-tier small {
+  font: 500 16px/1.38 Inter, sans-serif;
+  color: #4b5f67;
+}
+.ue-tier[aria-pressed="true"] small {
+  color: #e3eef2;
+}
+.ue-tier-price {
+  margin-top: auto;
+  padding-top: 6px;
+  font: 700 16px/1.2 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #0d5068;
+}
+.ue-tier[aria-pressed="true"] .ue-tier-price {
+  color: #f3c02f;
+}
+
+/* Size pills */
+.ue-sizes {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #d6e1e5;
+  flex-wrap: wrap;
+}
+.ue-sizes button {
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #33474f;
+  font: 600 16px/1.2 Inter, sans-serif;
+  cursor: pointer;
+}
+.ue-sizes button[aria-pressed="true"] {
+  background: #fff;
+  color: #0d5068;
+  box-shadow: 0 1px 4px rgba(10, 58, 76, 0.18);
+}
+
+/* Extras checklist */
+.ue-extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ue-extra {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #d2dfe4;
+  background: #fff;
+  cursor: pointer;
+}
+.ue-extra input {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin: 1px 0 0;
+  accent-color: #0d5068;
+}
+.ue-extra span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.ue-extra strong {
+  color: #14272f;
+  font-weight: 700;
+}
+.ue-extra em {
+  font-style: normal;
+  font-size: 16px;
+  color: #0d5068;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Live Estimate Summary Panel */
+.ue-summary {
+  background: #093647;
+  color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  border-top: 4px solid #f3c02f;
+}
+.ue-sum-domain {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(243, 192, 47, 0.18);
+  color: #f3c02f;
+  font: 700 16px/1.25 Inter, sans-serif;
+  word-break: break-word;
+}
+.ue-sum-label {
+  display: block;
+  font-size: 16px;
+  color: #d6e7ec;
+}
+.ue-sum-price {
+  margin: 4px 0 2px;
+  font: 700 clamp(1.9rem, 3vw, 2.45rem)/1.08 Inter, sans-serif;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.ue-sum-gst {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #f3c02f;
+  font-weight: 600;
+}
+.ue-sum-dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  margin: 12px 0;
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 16px;
+}
+.ue-sum-dl dt {
+  margin: 0;
+  color: #d6e7ec;
+}
+.ue-sum-dl dd {
+  margin: 0;
+  font-weight: 700;
+  color: #fff;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ue-ownership {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 16px;
+  line-height: 1.45;
+  color: #e3eef2;
+}
+.ue-ownership b {
+  color: #f3c02f;
+}
+.ue-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ue-acts .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  box-sizing: border-box;
+  min-height: 46px;
+}
+.ue-btn-sec {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  background: transparent;
+  color: #fff;
+  font: 600 16px/1.2 Inter, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ue-btn-sec:hover,
+.ue-btn-sec:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #f3c02f;
+}
+.ue-honest {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #cfe0e6;
+}
+
+/* Compact bar for price-builder.html */
+.ue-compact {
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1.5px solid #cbd9de;
+  box-shadow: 0 4px 16px rgba(10, 58, 76, 0.06);
+}
+.ue-compact-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ue-compact-top h2 {
+  margin: 0;
+  font: 700 22px/1.18 Fraunces, Georgia, serif;
+  color: #0d5068;
+}
+.ue-compact-top p {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: #4b5f67;
+}
+.ue-compact-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+.ue-compact-row .ue-tier {
+  padding: 10px 12px;
+}
+.ue-compact-row .ue-tier b {
+  font-size: 16px;
+}
+.ue-compact-row .ue-tier small {
+  font-size: 16px;
+}
+
+/* Backbone Clean Modular Block Showcase (folded by default) */
+.ue-fold {
+  margin-top: 18px;
+  border: 1.5px solid #cbd9de;
+  border-radius: 14px;
+  background: #f7fafb;
+  padding: 12px 16px;
+}
+.ue-fold-sum {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.ue-fold-sum::-webkit-details-marker {
+  display: none;
+}
+.ue-fold-sum strong {
+  font: 700 17px/1.25 Fraunces, Georgia, serif;
+  color: #0d5068;
+}
+.ue-fold-sum span {
+  display: block;
+  font-size: 16px;
+  color: #4b5f67;
+}
+.ue-fold-sum .ue-fold-pill {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #0d5068;
+  color: #fff;
+  font: 600 16px/1 Inter, sans-serif;
+  white-space: nowrap;
+}
+.ue-blocks-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #d6e1e5;
+}
+.ue-blocks-col h3 {
+  margin: 0 0 8px;
+  font: 700 16px/1.25 Inter, sans-serif;
+  color: #0d5068;
+}
+.ue-block-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.ue-block-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #d6e1e5;
+  font-size: 16px;
+}
+.ue-block-item.is-on {
+  border-left: 4px solid #1f7a6e;
+}
+.ue-block-item.is-opt {
+  opacity: 1;
+}
+.ue-block-item b {
+  display: block;
+  color: #14272f;
+  font-size: 16px;
+}
+.ue-block-item small {
+  display: block;
+  color: #4b5f67;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.ue-btag {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font: 700 16px/1.2 Inter, sans-serif;
+  white-space: nowrap;
+}
+.ue-btag.inc {
+  background: #e1f2ef;
+  color: #0d5068;
+}
+.ue-btag.upg {
+  background: #eef3f4;
+  color: #4b5f67;
+}
+
+/* Print button inside price-builder breakdown */
+.ue-print-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(243, 192, 47, 0.7);
+  background: rgba(243, 192, 47, 0.14);
+  color: #f3c02f !important;
+  font: 700 16px/1.2 Inter, sans-serif;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.ue-print-btn:hover,
+.ue-print-btn:focus-visible {
+  background: #f3c02f;
+  color: #14272f !important;
+}
+
+/* Responsive */
+@media (max-width: 1020px) {
+  .ue-grid {
+    grid-template-columns: 1fr;
+  }
+  .ue-compact-row {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 740px) {
+  .ue-card {
+    padding: 16px;
+  }
+  .ue-tiers,
+  .ue-extras,
+  .ue-blocks-cols {
+    grid-template-columns: 1fr;
+  }
+  .ue-fold-sum {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Clean Monochrome-Safe A4 Scope Summary Print Sheet */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 16mm 14mm 16mm 14mm;
+  }
+  .top,
+  .hd,
+  .ft,
+  .cta,
+  .ue-acts,
+  .ue-print-btn,
+  .lv-cmp-aside,
+  .lv-cmp-link,
+  .pb-fold-btn {
+    display: none !important;
+  }
+  body,
+  .ue-sec,
+  .ue-card,
+  .ue-summary,
+  .k-breakdown,
+  .k-total {
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+  }
+  .ue-summary,
+  .ue-card,
+  .k-breakdown {
+    border: 1px solid #222222 !important;
+    break-inside: avoid;
+  }
+  .ue-summary *,
+  .k-breakdown * {
+    color: #111111 !important;
+  }
+  .ue-ownership {
+    background: #ffffff !important;
+    border: 1px solid #cccccc !important;
+  }
+}
+.ue-fold-sum .ue-fold-pill { display: inline-block; color: #fff; }
+@media (max-width: 700px) { .ue-block-item { flex-direction: column; gap: 6px; } }

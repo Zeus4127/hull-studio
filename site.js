@@ -22,3 +22,10 @@
     phone.addEventListener('change',set);addEventListener('resize',mark);set();
   });
 })();
+/* phones and tablets: fold the two long footer lists behind "All pages" */
+(function(){var d=document,c=d.querySelector('.ft .cols'),m=window.matchMedia&&matchMedia('(max-width:860px)');if(!c||!m)return;
+var L=[].filter.call(c.children,function(x){return x.querySelectorAll('a').length>2});if(!L.length)return;var end=L[L.length-1].nextSibling,f=null;
+function set(){if(m.matches&&!f){f=d.createElement('details');f.className='ft-f';var s=d.createElement('summary');s.textContent='All pages';f.appendChild(s);L.forEach(function(x){f.appendChild(x)});c.insertBefore(f,end)}else if(!m.matches&&f){L.forEach(function(x){c.insertBefore(x,end)});f.remove();f=null}}
+set();if(m.addEventListener)m.addEventListener('change',set)})();
+/* swipe rows with no links inside: let the keyboard reach and scroll them, only while they do scroll */
+(function(){var d=document,q=d.querySelectorAll('.lv-inc,.k-proof,.steps,.k-spec tbody');if(!q.length)return;function set(){[].forEach.call(q,function(e){if(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2&&/auto|scroll/.test(getComputedStyle(e).overflowY))e.tabIndex=0;else e.removeAttribute('tabindex')})}set();addEventListener('load',set);addEventListener('resize',set)})();

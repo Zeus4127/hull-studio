@@ -28,3 +28,6 @@
 @media(max-width:700px){.sc-stage{aspect-ratio:390/262}.sc-l,.sc-d,.sc-stage>.sc-frame{width:138%;left:-5%;right:auto;--t:-5%}.sc-bar{padding:6px 14px;align-items:center}.sc-tabs{display:none}.sc-now{display:block;flex:1;text-align:center}.sc-now b{display:block;font-size:18px;line-height:1.25}.sc-now span{font-size:16px;color:#c9d8de}.sc-txt{padding:18px 18px 14px;gap:14px}.sc-txt h1{font-size:38px;margin-bottom:8px}.sc-txt .lead{font-size:16px;line-height:1.45}
 .sc-txt .acts{margin-top:6px;justify-content:space-between;gap:0 12px}.sc-txt .acts a{min-height:44px;display:inline-flex;align-items:center;gap:5px}.sc-txt .qq label{font-size:16px;letter-spacing:.02em}.sc-txt .qq input{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.sc-l,.sc-s,.sc-b{transition:none!important}}
+/* whole photo: the laptop and the cup are never cut off */
+@media(max-width:700px){.sc-stage{aspect-ratio:16/9;--t:0%}.sc-l,.sc-d,.sc-stage>.sc-frame{width:100%;left:0;--t:0%}}
+@media(min-width:1181px){.sc-stage{aspect-ratio:auto;height:40.4vw;--t:-13%}}

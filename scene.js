@@ -4,7 +4,7 @@
   /* the screens and the link sit in one frame that lines up with the photo */
   var f=document.createElement('div');f.className='sc-frame';r.querySelector('.sc-stage').appendChild(f);S.forEach(function(s){f.appendChild(s)});f.appendChild(open);
   [].forEach.call(f.children,function(e){e.style.top='14.8148%'});
-  var U=["https://zeus4127.github.io/wavessa/","https://zeus4127.github.io/mega-electrics/","https://zeus4127.github.io/granite-belt-3d/","https://zeus4127.github.io/hillview-refuge/","https://zeus4127.github.io/quiet-flights/travel-hull/","https://zeus4127.github.io/acreage-finder/"];
+  var U=["https://zeus4127.github.io/mega-electrics/","https://zeus4127.github.io/granite-belt-3d/","https://zeus4127.github.io/hillview-refuge/","https://zeus4127.github.io/quiet-flights/travel-hull/","https://zeus4127.github.io/acreage-finder/"];
   var cur=0,t=0,last=0,HOLD=6000,stop=matchMedia('(prefers-reduced-motion:reduce)').matches,over=false;
   function load(i){[L[i].firstChild,S[i]].forEach(function(m){if(m.dataset.src){if(m.dataset.srcset)m.srcset=m.dataset.srcset;m.src=m.dataset.src;delete m.dataset.src}});return Promise.all([L[i].firstChild,S[i]].map(function(m){return m.decode?m.decode().catch(function(){}):0}))}
   function show(i){i=(i+T.length)%T.length;cur=i;t=0;T.forEach(function(b,n){b.setAttribute('aria-pressed',n===i);b.firstChild.style.transform='scaleX(0)'});
