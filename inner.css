@@ -471,3 +471,22 @@ html body.inr.p-packages .ph>.wrap{padding-top:4px;padding-bottom:12px}html body
 }
 @media(min-width:1181px){.inr .ph.calm{min-height:calc(60vw/2.28)}html body.inr.p-packages .ph.calm:not(:has(+.in-build)){min-height:calc(60vw/2.1)}}
 @media(max-width:700px){html body.inr.p-packages main .cta{padding-top:10px!important;padding-bottom:10px!important}html body.inr.p-packages main .cmp-sec{padding-top:14px!important;padding-bottom:14px!important}}
+
+/* Wave 14H: Concise <details> brief folds on start.html (keeps phone <=3.2 screens without cutting a word) */
+.st-fold{border:1px solid #c9d8de;border-radius:14px;background:#f7fafb;padding:0;margin:0;min-width:0;max-width:100%;box-sizing:border-box;overflow-x:clip}
+.st-fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 16px;font:600 18px/1.25 Fraunces,Georgia,serif;color:#0d5068;cursor:pointer;box-sizing:border-box}
+.st-fold>summary::-webkit-details-marker{display:none}
+.st-fold>summary span{font:500 14px/1.2 Inter,sans-serif;color:#40545c;margin-left:auto}
+.st-fold>summary::after{content:"";width:9px;height:9px;flex:none;border-right:2.2px solid #0d5068;border-bottom:2.2px solid #0d5068;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.st-fold[open]>summary::after{transform:rotate(225deg) translateY(-2px)}
+.st-fold[open]>summary{border-bottom:1px solid #d2dfe4}
+.st-fold>fieldset{border:0!important;margin:0!important;padding:14px 16px 16px!important;min-width:0!important;max-width:100%!important;width:100%!important;box-sizing:border-box!important}
+.st-fold .form{min-width:0;max-width:100%;box-sizing:border-box}
+.st-fold .form>label,.st-fold input,.st-fold textarea{min-width:0;max-width:100%;box-sizing:border-box}
+.st-fold>fieldset>legend{display:none!important}
+@media(max-width:959px){
+  .p-start .in-side .sidepic{max-height:170px;width:100%;object-fit:cover;margin-top:12px}
+  .p-start .ph{padding-bottom:16px!important}
+  .p-start .sec.in-main{padding-top:18px!important;padding-bottom:20px!important}
+  .st-fold>summary span{display:none}
+}

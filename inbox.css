@@ -4,7 +4,8 @@
 .ai-app button:focus-visible,.ai-app textarea:focus-visible{outline:3px solid #f3c02f;outline-offset:2px}
 .ai-bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;background:#093647;color:#fff;padding:8px 18px}
 .ai-bar>b{font:600 1.3rem/1.2 Fraunces,Georgia,serif}
-.ai-tag{background:#f3c02f;color:#14272f;font-weight:700;border-radius:999px;padding:3px 14px;line-height:1.35}
+.ai-tag{background:#f3c02f;color:#14272f;font-weight:700;border-radius:999px;padding:4px 14px;line-height:1.35}
+.ai-cost{border:1px solid rgba(255,255,255,.35);color:#e4eef1;font-weight:600;font-size:14px;border-radius:999px;padding:3px 12px;line-height:1.35}
 .ai-app .ai-bar button{margin-left:auto;min-height:44px;padding:0 4px;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:5px}
 .ai-tabs{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid #d2dfe4;background:#eef3f4}
 .ai-tabs i{font-style:normal;color:#40545c}

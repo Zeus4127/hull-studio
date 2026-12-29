@@ -168,7 +168,7 @@
     cost.innerHTML =
       '<div class="cost-set"><label for="costFee">Monthly fee to compare with</label><span class="cost-in"><i aria-hidden="true">A$</i><input id="costFee" type="number" inputmode="numeric" min="0" max="5000" step="10" value="' + fee + '"><i>a month</i></span>' +
         '<p>A$250 is an example of a monthly website retainer, not a quote from any company. Type in what you pay now.</p></div>' +
-      '<table class="cost-t"><caption id="costCap"></caption><thead><tr><th scope="col">First 12 months</th><th scope="col">Monthly retainer</th><th scope="col">Studio Hull</th></tr></thead><tbody id="costBody"></tbody></table>' +
+      '<table class="cost-t"><caption id="costCap"></caption><thead><tr><th scope="col">First 12 months</th><th scope="col" id="costCompHead">Example agency retainer</th><th scope="col">Studio Hull</th></tr></thead><tbody id="costBody"></tbody></table>' +
       '<p class="cmp-foot-note">Both sides use the same build price, to keep it fair. A retainer may include work that ours does not, so check what yours covers. A$0 is for hosting the website files on a free plan, in your own account. Your web address is a separate yearly fee either way. Live booking, a lot of video or a staff back end can add a running cost: we tell you before you choose.</p>';
     var input = d.getElementById('costFee');
     function render() {
@@ -182,15 +182,22 @@
       ].map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') +
         '<tr class="cost-total"><th scope="row">12-month total</th><td>' + A(ex.build + them) + '</td><td>' + A(ex.build + us) + '</td></tr>' +
         '<tr class="cost-gap"><th scope="row">The difference</th><td colspan="2">' + (gap === 0 ? 'The same' : A(Math.abs(gap)) + (gap > 0 ? ' less with Studio Hull' : ' more with Studio Hull')) + '</td></tr>';
-      if (line) line.innerHTML = 'Hosting: <b>A$0</b> a month, not <b>' + A(fee) + '</b>';
+      if (line) line.innerHTML = 'Static hosting: <b>A$0</b> a month vs ' + (fee === 250 ? 'example <b>A$250</b>/mo agency retainer (example only, not a quote)' : 'your entered <b>' + A(fee) + '</b>/mo fee');
+      var compHead = d.getElementById('costCompHead');
+      if (compHead) compHead.textContent = fee === 250 ? 'Example agency retainer' : 'Your entered monthly fee';
+      var hostNote = d.getElementById('pbHostNote');
+      if (hostNote) hostNote.innerHTML = '<strong>12-month static hosting: A$0/mo</strong> vs ' + (fee === 250 ? 'example A$250/mo agency retainer (example only, not a quote — <strong>' + A(them) + '/yr</strong>)' : 'your entered ' + A(fee) + '/mo fee (<strong>' + A(them) + '/yr</strong>)') + '. <a href="#cost" style="color:#f3c02f;font-weight:700">See 12-month comparison</a>';
     }
     input.addEventListener('input', function () {
       var n = parseInt(input.value, 10);
       if (!(n >= 0 && n <= 5000)) return;
       fee = n; write(KEY, String(n)); render();
+      try { d.dispatchEvent(new CustomEvent('sh:retainer', { detail: fee })); } catch (e) {}
     });
     input.addEventListener('blur', function () { input.value = fee; });
     d.addEventListener('sh:pick', render);
     render();
+    var costFold = cost.closest('details[data-wide-open]');
+    if (costFold && matchMedia('(min-width:1000px)').matches) costFold.open = true;
   })();
 })();

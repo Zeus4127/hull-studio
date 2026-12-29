@@ -25,4 +25,9 @@ if(L0&&l!==L0&&adds.filter(function(i){return !(L0===4&&i===app)}).length)box.ap
 var i=l===L0?adds.filter(function(x){return !(l===4&&x===app)}):[];if(l===4&&E.app.checked)i=i.concat(app);
 var bp=[];if(sure)bp.push('level='+l);if(o.size)bp.push('size='+o.size);if(i.length)bp.push('add='+i.sort().join('.'));if(more.length)bp.push('more='+more.join('.'));if(up0)bp.push('upkeep=yes');else if(!upkeep)bp.push('upkeep=no');if(design)bp.push('design='+design);var domNow=E.domain&&E.domain.value.trim();if(domNow)bp.push('Website='+encodeURIComponent(domNow));if(back)back.href='price-builder.html'+(bp.length?'?'+bp.join('&'):'')}
 B.addEventListener('change',function(e){if(e.target.name==='tier')sure=true;if(e.target===E.app)want=E.app.checked;if(/^(app|tier|size)$/.test(e.target.name))draw()});
-window.briefWants=now;draw();addEventListener('pageshow',function(){if(pick('tier')!=='level-1')sure=true;if(pick('tier')==='level-4')want=E.app.checked;draw()})})();
+window.briefWants=now;draw();addEventListener('pageshow',function(){if(pick('tier')!=='level-1')sure=true;if(pick('tier')==='level-4')want=E.app.checked;draw()});
+/* Keep start.html concise on phones (<=3.2 screens) while opening all brief steps on desktop */
+var stFolds=[].slice.call(B.querySelectorAll('details.st-fold[data-wide-open]'));
+if(stFolds.length&&matchMedia('(min-width:960px)').matches){stFolds.forEach(function(f){f.open=true})}
+var saveBtn=d.getElementById('briefsave');
+if(saveBtn){saveBtn.addEventListener('click',function(){stFolds.forEach(function(f){var bad=f.querySelector(':invalid');if(bad)f.open=true})},true)}})();

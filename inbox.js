@@ -1,4 +1,5 @@
-/* Studio Hull: a working preview of the Action Inbox, the owner back end. Made-up sample data, on this page only: nothing is saved or sent. */
+/* Studio Hull: a working 5-second interactive preview of the owner Action Inbox.
+   Sample data on this page only — nothing is saved or sent. */
 (function () {
   'use strict';
   var d = document, root = d.getElementById('aiApp');
@@ -21,8 +22,8 @@
     if (!x) return '<div class="ai-none"><b>Nothing waiting here.</b><p>Pick another tab, or start the preview again.</p></div>';
     var act = '';
     if (x.stage === 'new') act = '<label class="ai-lab" for="aiReply">Your reply</label><textarea id="aiReply" rows="3">Thanks for getting in touch. Yes, we can help. I will send you a price today.</textarea><button type="button" class="btn" data-do="reply">Reply</button>';
-    if (x.stage === 'replied') act = '<p class="ai-sent">You replied. Waiting to book a day.</p><span class="ai-lab" id="aiDay">Pick a day</span><div class="ai-days" role="group" aria-labelledby="aiDay">' + DAYS.map(function (n) { return '<button type="button" data-do="book" data-day="' + n + '">' + n + '</button>'; }).join('') + '</div>';
-    if (x.stage === 'booked') act = '<p class="ai-sent"><i aria-hidden="true">&#10003;</i> Booked for ' + x.day + '. All done here.</p>';
+    if (x.stage === 'replied') act = '<p class="ai-sent">You replied. Pick a day to mark this job booked:</p><span class="ai-lab" id="aiDay">Mark Booked</span><div class="ai-days" role="group" aria-labelledby="aiDay">' + DAYS.map(function (n) { return '<button type="button" data-do="book" data-day="' + n + '">Mark booked · ' + n + '</button>'; }).join('') + '</div>';
+    if (x.stage === 'booked') act = '<p class="ai-sent"><i aria-hidden="true">&#10003;</i> Booked for ' + x.day + '. All done here (preview only — nothing sent).</p>';
     return '<p class="ai-who">' + x.who + ', ' + x.when + '</p><h3 tabindex="-1">' + x.job + '</h3><p class="ai-msg">' + x.msg + '</p>' + act;
   }
 
@@ -30,7 +31,7 @@
     var list = at(tab);
     if (!list.some(function (x) { return x.id === open; })) open = list.length ? list[0].id : 0;
     root.innerHTML =
-      '<div class="ai-bar"><b>Action Inbox</b><span class="ai-tag">Interactive preview: sample data, nothing sent</span><button type="button" data-do="reset">Start again</button></div>' +
+      '<div class="ai-bar"><b>Action Inbox</b><span class="ai-tag">Try the owner Action Inbox — live preview, nothing sent</span><span class="ai-cost">Action Inbox preview · static hosting A$0/mo (live back end priced upfront)</span><button type="button" data-do="reset">Start again</button></div>' +
       '<div class="ai-tabs" role="group" aria-label="Stage">' + STAGES.map(function (s, i) {
         return (i ? '<i aria-hidden="true">&rarr;</i>' : '') + '<button type="button" data-tab="' + s[0] + '" aria-pressed="' + (s[0] === tab) + '">' + s[1] + ' <em>' + at(s[0]).length + '</em></button>';
       }).join('') + '</div>' +
@@ -48,12 +49,12 @@
     if (b.dataset.tab) { tab = b.dataset.tab; note = ''; render(); focus('[data-tab="' + tab + '"]'); }
     else if (b.dataset.open) { open = +b.dataset.open; note = ''; render(); focus('[data-open="' + open + '"]'); }
     else if (b.dataset.do === 'reset') { reset(); render(); focus('[data-tab="new"]'); }
-    else if (b.dataset.do === 'reply') { x.stage = 'replied'; tab = 'replied'; note = 'Moved to Replied. On a real site the customer gets your reply here. This is a preview, so nothing was sent.'; render(); focus('.ai-detail h3'); }
-    else if (b.dataset.do === 'book') { x.stage = 'booked'; x.day = b.dataset.day; tab = 'booked'; note = 'Moved to Booked for ' + x.day + '. This is a preview, so nothing was saved or sent.'; render(); focus('.ai-detail h3'); }
+    else if (b.dataset.do === 'reply') { x.stage = 'replied'; tab = 'replied'; note = 'Moved to Replied — now pick a day to Mark Booked. Preview only: nothing was sent.'; render(); focus('.ai-detail h3'); }
+    else if (b.dataset.do === 'book') { x.stage = 'booked'; x.day = b.dataset.day; tab = 'booked'; note = 'Marked Booked for ' + x.day + '. Preview only: nothing was saved or sent.'; render(); focus('.ai-detail h3'); }
   });
   reset(); render();
 
-  /* open straight away where there is room, folded on phones */
+  /* Open immediately on wide desktop (>=1100px) so visitors feel the console in 5 seconds; stay neatly folded on phone/tablet */
   var fold = root.closest('details[data-wide-open]');
-  if (fold && matchMedia('(min-width:960px)').matches) fold.open = true;
+  if (fold && matchMedia('(min-width:1100px)').matches) fold.open = true;
 })();
