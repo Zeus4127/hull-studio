@@ -8,7 +8,7 @@
   var cur=0,t=0,last=0,HOLD=6000,stop=matchMedia('(prefers-reduced-motion:reduce)').matches,over=false;
   function load(i){[L[i].firstChild,S[i]].forEach(function(m){if(m.dataset.src){if(m.dataset.srcset)m.srcset=m.dataset.srcset;m.src=m.dataset.src;delete m.dataset.src}});return Promise.all([L[i].firstChild,S[i]].map(function(m){return m.decode?m.decode().catch(function(){}):0}))}
   function show(i){i=(i+T.length)%T.length;cur=i;t=0;T.forEach(function(b,n){b.setAttribute('aria-pressed',n===i);b.firstChild.style.transform='scaleX(0)'});
-    var n=T[i].querySelector('b').textContent;now.querySelector('b').textContent=n;now.querySelector('span').textContent=T[i].querySelector('span').textContent;open.href=U[i];go.href=U[i];go.firstElementChild.textContent=n;open.setAttribute('aria-label','Open the live '+n+' site');
+    var n=T[i].querySelector('b').textContent;now.querySelector('b').textContent=n;now.querySelector('span').textContent=T[i].querySelector('span').textContent;open.href=U[i];go.href=U[i];var pr=/^Prototype/.test(T[i].querySelector('span').textContent),w=n+(pr?' prototype':' site');go.firstElementChild.textContent=w;open.setAttribute('aria-label',pr?'Open our '+w:'Open the live '+w);
     load(i).then(function(){if(cur!==i)return;L.forEach(function(e,k){e.classList.toggle('on',k===i)});S.forEach(function(e,k){e.classList.toggle('on',k===i);e.alt=k===i?e.dataset.alt:''});load((i+1)%T.length)})}
   function mark(){pause.classList.toggle('off',stop);pause.setAttribute('aria-label',stop?'Play':'Pause')}
   T.forEach(function(b,i){b.addEventListener('click',function(){show(i)})});

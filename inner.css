@@ -163,7 +163,7 @@
 @media(max-width:860px){
 .inr .in-big h1{font-size:clamp(4.4rem,23vw,7rem)}
 .inr .in-s1 .pic img{height:auto;aspect-ratio:1340/626}
-.inr .in-s2 .pic3{grid-template-columns:1fr 1fr;gap:12px}.inr .in-s2 .pic3 img{height:auto;aspect-ratio:390/446}.inr .in-s2 .pic3 img:nth-child(3){display:none}
+.inr .in-s2 .pic3{grid-template-columns:1fr 1fr;gap:12px}.inr .in-s2 .pic3 img{height:auto;aspect-ratio:390/446}.inr .in-s2 .pic3 img:nth-child(3){display:none}.inr .in-s2 .pic3 .pcap{display:none}
 .inr .in-s3 .pic3{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:0 18px 4px;scroll-padding-left:18px}.inr .in-s3 .pic3 img{flex:0 0 66vw;width:66vw;height:auto;aspect-ratio:390/600;scroll-snap-align:start;border:1px solid #9aa5b5}
 .inr .k-list{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px}.inr .k-item,.inr .k-item:hover{display:flex;flex-direction:column;background:none;border:0;padding:0;border-radius:0;overflow:visible}
 .inr .k-item img{height:27vw;min-height:0}.inr .k-item>span{padding:8px 0 0!important}.inr .k-item b{font-size:1.12rem;letter-spacing:-.015em}.inr .k-item small{line-height:1.3}
@@ -329,7 +329,7 @@
 /* v21 */
 .inr main .in-build h2,.inr main .in-build h2 em{font-size:clamp(2.1rem,3.3vw,3.7rem)}
 .inr .in-pk .pop .ticks li::before{border-color:#fff!important;background:none;color:#fff}
-.inr .ph img[src*="h-win"]{object-position:50% 68%}.inr .ph img[src*="h-phones"],.inr .ph img[src*="h-three"],.inr .ph img[src*="h-app"]{object-position:0 0}
+.inr .ph img[src*="h-win"]{object-position:50% 68%}.inr .ph img[src*="h-phones"],.inr .ph img[src*="h-three"],.inr .ph img[src*="h-app"],.inr .ph img[src*="h-four"]{object-position:0 0}
 .inr .in-inc .pic img{object-position:50% 0}
 .inr .in-spec table{background:none}.inr main .in-spec{background:var(--g2)!important}
 .inr main .fh-h{font-size:clamp(2rem,3.2vw,3.2rem)}.inr main .fp-h{font-size:clamp(1.8rem,2.8vw,2.8rem)}.inr main .n-h{font-size:1.6rem}.inr main .fp-eye,.inr main .n-eye{font:600 1rem/1.3 Inter,sans-serif;letter-spacing:0;text-transform:none}.inr .fl-yr{text-transform:none!important}
@@ -489,4 +489,40 @@ html body.inr.p-packages .ph>.wrap{padding-top:4px;padding-bottom:12px}html body
   .p-start .ph{padding-bottom:16px!important}
   .p-start .sec.in-main{padding-top:18px!important;padding-bottom:20px!important}
   .st-fold>summary span{display:none}
+}
+
+/* 320px phones: the logo, button and menu fit one row, so pages no longer slide sideways */
+@media(max-width:350px){.home .hd .wrap{gap:8px;padding-left:14px;padding-right:14px}.home .hd .logo{gap:7px}.home .hd .logo img{width:34px;height:34px}.home .hd .btn.sm{padding-left:11px;padding-right:11px}.home .hd .mb{width:44px;margin-left:0}.home .top .tl a:nth-child(2){display:none}.home .k-steps3 i{width:16px!important;height:16px!important}.home .k-steps3 span,.home .k-steps3 a{gap:2px!important;letter-spacing:-.03em!important}.home .k-pn a{min-width:0;flex:1 1 0;overflow-wrap:anywhere;white-space:normal}}
+@media(max-width:380px){.home .lv-dots button{width:26px;min-width:26px}.home .lv-swipe-cue{gap:6px}.home .lv-swipe-lbl{white-space:nowrap}}
+
+/* round 5: captions that name what a picture shows */
+.inr .pcap{margin:10px 0 0;font-size:1rem;line-height:1.45;color:var(--ink2);text-align:left}
+.inr .gf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between;background:#fff;border-left:4px solid var(--a,#f4c430);padding:14px 18px;margin:0 0 14px;max-width:1180px;box-sizing:border-box}.inr .gf p{margin:0;flex:1 1 260px;font-size:1rem;line-height:1.5}.inr .gf .btn{flex:none}
+.inr .pic3 .pcap{grid-column:1/-1;margin:4px 0 0}.inr .in-s2 .pcap,.inr .in-s2 .pcap b{color:#fff}
+.inr .hcap{padding-top:14px;padding-bottom:0;margin-top:0;margin-bottom:0}
+.inr .pic .pcap{padding:0 18px}.inr .pic.pic3 .pcap{padding:0}
+.kept pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* round 6: keep text-holding screenshots uncropped at every width & high-contrast ghost buttons on light cards */
+.pbt-b .btn.ghost,.kept .btn.ghost{color:#0d5068!important;border-color:#0d5068!important;background:none}
+.pbt-b .btn.ghost:hover,.pbt-b .btn.ghost:focus-visible,.kept .btn.ghost:hover,.kept .btn.ghost:focus-visible{background:#0d5068!important;color:#fff!important}
+.inr .in-inc .pic{align-self:center;padding:18px 0}
+.inr .in-inc .pic img{width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain;object-position:50% 0;background:#fff;display:block}
+@media(min-width:861px){
+.inr .in-inc .split{padding-right:var(--P)!important;padding-top:20px;padding-bottom:20px}
+.inr .in-inc .pic{padding:0}
+.inr .in-inc .pic img{border-radius:12px}
+.inr .in-inc .pic .pcap{padding:0}
+.inr.p-projects .ph>picture img.bg{object-fit:contain;object-position:50% 50%;background:#093647}
+}
+@media(max-width:860px){
+.inr .in-inc .pic{padding:0;margin:0!important}
+.inr .in-inc .pic .pcap{padding:0}
+html body.inr:is(.p-service-apps,.p-service-three-design-options,.p-install) main .ph>picture,
+html body.inr:is(.p-service-apps,.p-service-three-design-options,.p-install) main .ph img.bg{aspect-ratio:1576/905;height:auto!important;max-height:none!important;object-fit:contain;background:#093647}
+html body.inr.p-projects main .ph>picture,
+html body.inr.p-projects main .ph img.bg{aspect-ratio:1400/941;height:auto!important;max-height:none!important;object-fit:contain;background:#093647}
+.inr .k-item img.site{height:auto!important;aspect-ratio:1366/740;object-fit:contain;background:#093647}
+.inr .k-list.ex2>:nth-child(-n+2) img.site{height:auto!important;aspect-ratio:1366/740}
+.inr .k-item:has(img.site) em{top:8px;bottom:auto}
 }

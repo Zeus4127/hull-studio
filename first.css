@@ -155,8 +155,6 @@
 .home .ft .cols>div:nth-child(3){columns:3}.home .ft .fine{margin-top:6px;padding-top:8px}}
 @media(max-width:860px){.home .ft .cols a{min-height:44px}.home .ft .cols>div:nth-child(3){grid-column:1/-1}.home .ft .cols>div:nth-child(3) a{float:left;width:50%}}
 @media(min-width:861px){.home .ft .cols{grid-template-columns:1.3fr 1fr 2fr .7fr!important;gap:16px 30px}.home .ft .cols>div:nth-child(3){columns:auto;display:grid;grid-template-columns:repeat(3,auto);grid-auto-rows:min-content;gap:0 24px;justify-content:start}.home .ft .cols>div:nth-child(3) b{grid-column:1/-1}.home .ft .cols a{white-space:nowrap}}
-.fs-view{background:#093647 url(videos/real/me-l.jpg?v=7) center/cover}
-@media(max-width:860px){.fs-view{background-image:url(videos/real/me-p.jpg?v=5)}}
 .hm-serve{scroll-margin-top:78px}
 @media(min-width:861px){.home .cta{padding:14px 0}.home .ft{padding:16px 0 6px}.hm-list{padding-bottom:18px}}
 /* reading and tapping sizes */
@@ -515,3 +513,7 @@ body.home .fs .fs-txt .lead .l1.l1{color:#fff!important;opacity:1!important;font
 @media(max-width:860px){.ft .cols:has(.ft-f){display:grid!important;grid-template-columns:1.3fr 1fr!important}.ft .cols:has(.ft-f)>div:first-child{grid-column:1!important;grid-row:1}.ft .cols:has(.ft-f)>div:last-child{grid-column:2!important;grid-row:1;margin:0}}
 .ft-f>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;padding-top:12px}.ft-f>div>b{grid-column:1/-1}
 @media(min-width:601px){.ft-f>div{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 320px phones: the logo, button and menu fit one row, so pages no longer slide sideways */
+@media(max-width:350px){.home .hd .wrap{gap:8px;padding-left:14px;padding-right:14px}.home .hd .logo{gap:7px}.home .hd .logo img{width:34px;height:34px}.home .hd .btn.sm{padding-left:11px;padding-right:11px}.home .hd .mb{width:44px;margin-left:0}.home .top .tl a:nth-child(2){display:none}.home .k-steps3 i{width:16px!important;height:16px!important}.home .k-steps3 span,.home .k-steps3 a{gap:2px!important;letter-spacing:-.03em!important}.home .k-pn a{min-width:0;flex:1 1 0;overflow-wrap:anywhere;white-space:normal}}
+@media(max-width:380px){.home .lv-dots button{width:26px;min-width:26px}.home .lv-swipe-cue{gap:6px}.home .lv-swipe-lbl{white-space:nowrap}}

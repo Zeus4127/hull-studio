@@ -8,7 +8,7 @@
 
   var SIZES = ['Small', 'Medium', 'Large'];
   var DESC = ['Your current site, brought up to date.', 'A new site that brings in enquiries.', 'Your own photos, with live booking.',
-    'Tools nobody else in your trade has.', 'The lot, from 4K film to a phone app.'];
+    'Tools made just for your business.', 'The lot, from 4K film to a phone app.'];
   /* What each level adds: the same list as Packages and levels.js */
   var FEATURES = [
     [1, 'Your current site, refreshed'], [1, 'A simple owner area'],
@@ -75,15 +75,18 @@
       [].forEach.call(root.querySelectorAll('[data-size]'), function (x) { x.setAttribute('aria-pressed', String(x.dataset.size === z)); });
 
       if (a === b) {
-        diff.innerHTML = '<div class="cmp-sum1"><small>Same level picked twice</small><p class="cmp-big">' + A(pLo) + '</p><p>Pick two different levels to see what it costs to move up.</p></div>';
+        var s1 = Math.floor(pLo / 2), s2 = pLo - s1;
+        diff.innerHTML = '<div class="cmp-sum1"><small>Same level picked twice</small><p class="cmp-big">' + A(pLo) + '</p><p>Pick two different levels to see what it costs to move up. Half to start: ' + A(s1) + ' · Half at launch: ' + A(s2) + '.</p></div>';
       } else {
+        var g1 = Math.floor(gap / 2), g2 = gap - g1;
         diff.innerHTML =
           '<div class="cmp-sum1"><small>' + (b > a ? 'Pay only the difference' : 'Start lower and save now') + '</small>' +
             '<p class="cmp-big">' + A(gap) + '</p>' +
             '<p>' + (b > a ? 'To move from ' + level(a) + ' up to ' + level(b) + ' later.' : 'Less to start at ' + level(b) + ' instead of ' + level(a) + '. Move up later for the same ' + A(gap) + '.') + '</p></div>' +
           '<dl class="cmp-eq"><div><dt>' + level(hi) + '</dt><dd>' + A(pHi) + '</dd></div>' +
             '<div><dt>Less ' + level(lo) + ', already paid</dt><dd>&minus; ' + A(pLo) + '</dd></div>' +
-            '<div class="cmp-eq-t"><dt>The difference</dt><dd>' + A(gap) + '</dd></div></dl>' +
+            '<div class="cmp-eq-t"><dt>The difference</dt><dd>' + A(gap) + '</dd></div>' +
+            '<div><dt>Upgrade split (start / launch)</dt><dd>' + A(g1) + ' / ' + A(g2) + '</dd></div></dl>' +
           '<div class="cmp-next"><p><b>' + more + ' more things</b> in ' + level(hi) + '. Optional upkeep goes from ' + A(LV.u[z][lo - 1]) + ' to ' + A(LV.u[z][hi - 1]) + ' a year.</p></div>';
       }
 
@@ -181,12 +184,12 @@
         ['Yearly upkeep' + (ex.care ? '' : ' (optional, from ' + A(ex.upkeep) + ')'), 'In the fee', ex.care ? A(ex.upkeep) : 'Not picked']
       ].map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('') +
         '<tr class="cost-total"><th scope="row">12-month total</th><td>' + A(ex.build + them) + '</td><td>' + A(ex.build + us) + '</td></tr>' +
-        '<tr class="cost-gap"><th scope="row">The difference</th><td colspan="2">' + (gap === 0 ? 'The same' : A(Math.abs(gap)) + (gap > 0 ? ' less with Studio Hull' : ' more with Studio Hull')) + '</td></tr>';
+        '<tr class="cost-gap"><th scope="row">The difference</th><td colspan="2">' + (gap === 0 ? 'The same' : A(Math.abs(gap)) + (gap > 0 ? ' less' : ' more') + (fee === 250 ? ' than the example' : ' than you pay now')) + '</td></tr>';
       if (line) line.innerHTML = 'Static hosting: <b>A$0</b> a month vs ' + (fee === 250 ? 'example <b>A$250</b>/mo agency retainer (example only, not a quote)' : 'your entered <b>' + A(fee) + '</b>/mo fee');
       var compHead = d.getElementById('costCompHead');
       if (compHead) compHead.textContent = fee === 250 ? 'Example agency retainer' : 'Your entered monthly fee';
       var hostNote = d.getElementById('pbHostNote');
-      if (hostNote) hostNote.innerHTML = '<strong>12-month static hosting: A$0/mo</strong> vs ' + (fee === 250 ? 'example A$250/mo agency retainer (example only, not a quote — <strong>' + A(them) + '/yr</strong>)' : 'your entered ' + A(fee) + '/mo fee (<strong>' + A(them) + '/yr</strong>)') + '. <a href="#cost" style="color:#f3c02f;font-weight:700">See 12-month comparison</a>';
+      if (hostNote) hostNote.innerHTML = '<strong>12-month static hosting: A$0/mo</strong>, on our plan. ' + (fee === 250 ? 'Some agencies charge a monthly retainer instead' : 'You entered ' + A(fee) + ' a month, or ' + A(them) + ' a year') + '. <a href="#cost" style="color:#f3c02f;font-weight:700">See 12-month comparison</a>';
     }
     input.addEventListener('input', function () {
       var n = parseInt(input.value, 10);
