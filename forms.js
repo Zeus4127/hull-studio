@@ -1,9 +1,6 @@
 /* Studio Hull forms.
-   THE ONE SETTING. Leave it empty and nothing is ever sent: visitors save their answers as a PDF.
-   To switch sending on, paste the Web3Forms access key between the quotes. Every form, and the wording around it, follows. */
-var SH_SEND='';
-(function(){var d=document,ON=!!SH_SEND,f=d.getElementById('quote'),B=d.getElementById('brief');
-if(ON){[].forEach.call(d.querySelectorAll('[data-on]'),function(x){x.textContent=x.dataset.on});[].forEach.call(d.querySelectorAll('[data-req-on]'),function(x){x.required=true});[].forEach.call(d.querySelectorAll('.gf'),function(x){x.remove()})}
+   Nothing here is ever sent: visitors save or copy their answers. Enquiries to us go through the Google Forms link on the page. */
+(function(){var d=document,f=d.getElementById('quote'),B=d.getElementById('brief');
 
 /* ---------- a small PDF writer: A4, Helvetica, selectable text ---------- */
 var W0=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
@@ -45,9 +42,6 @@ function valid(F){var bad=null;[].forEach.call(F.elements,function(x){if(!x.name
 if(x.required&&!t)m=(x.dataset.l||x.closest('label').firstChild.textContent.trim())+' is required.';
 else if(t&&x.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t))m='Please check the email address.';
 fault(x,m);if(m&&!bad)bad=x});
-var ph=F.elements.Phone||F.elements.phone,em=F.elements.Email||F.elements.email;
-/* once sending is on, a request with no way to answer it is no use to anyone */
-if(ON&&!bad&&ph&&em&&!ph.value.trim()&&!em.value.trim()){bad=ph;fault(ph,'Please give a phone number or an email address, so we can answer you.')}
 if(bad){var D=bad.closest('details');if(D)D.open=true;bad.focus()}return !bad}
 d.addEventListener('input',function(e){var x=e.target;if(x.getAttribute&&x.getAttribute('aria-invalid')&&(x.value||'').trim())fault(x,'')});
 
@@ -57,18 +51,16 @@ b.className='kept';b.tabIndex=-1;h.textContent=head;n.textContent=note;p.textCon
 [['Save as a PDF',function(x){var g=save(file,title,sub,S);x.textContent='Saved';n.textContent=note+' Saved to your downloads as '+g+'.'}],
 ['Copy it',function(x){var no=function(){var g=getSelection(),q=d.createRange();q.selectNodeContents(p);g.removeAllRanges();g.addRange(q);x.textContent='Selected, now copy'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){x.textContent='Copied'},no);else no()}]].forEach(function(z,i){var x=d.createElement('button');x.type='button';x.className=i?'btn ghost':'btn';x.textContent=z[0];x.addEventListener('click',function(){z[1](x)});r.appendChild(x)});
 b.append(h,n,r,p);m.textContent='';m.appendChild(b);b.focus()}
-function send(o,subject){o.access_key=SH_SEND;o.subject=subject;return fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0})}
-var NOT='It has not been sent to us. Save it or copy it to keep it.',FAIL='Sorry, it could not be sent just now. Your answers are safe below: save or copy them, then try again later.';
+var NOT='It has not been sent to us. Save it or copy it to keep it.';
 
 /* ---------- contact, and the website check ---------- */
 if(f)new URLSearchParams(location.search).forEach(function(v,k){if(k!=='botcheck'&&f.elements[k])f.elements[k].value=v});
-if(f)f.addEventListener('submit',function(e){e.preventDefault();var m=d.getElementById('qmsg'),o={},rows=[],bt=f.querySelector('[type=submit]');if(f.botcheck.value)return;
+if(f)f.addEventListener('submit',function(e){e.preventDefault();var m=d.getElementById('qmsg'),o={},rows=[];if(f.botcheck.value)return;
 if(!valid(f)){m.textContent='Please check the fields marked above.';return}
 [].forEach.call(f.elements,function(x){if(x.name&&x.name!=='botcheck'&&x.value.trim()){o[x.name]=x.value.trim();rows.push([x.dataset.t||x.dataset.l||x.closest('label').firstChild.textContent.trim(),x.value.trim()])}});
 var chk=f.dataset.subj,title=chk?'Website check request':'Quote request',S=[['Your request',rows]],sub='Written up '+today(),file=slug(o.Name||o.Company||'studio-hull')+(chk?'-website-check':'-quote-request'),
 keep=function(n){show(m,'Your request is written up.',n,file,title,sub,S)};
-if(!ON){keep(NOT);return}
-m.textContent='Sending...';bt.disabled=true;send(o,title+(o.Name?': '+o.Name:'')).then(function(){m.textContent='Thank you. Your request has been sent.';f.reset()},function(){keep(FAIL)}).then(function(){bt.disabled=false})});
+keep(NOT)});
 
 /* ---------- the project brief ---------- */
 if(B){var bm=d.getElementById('bmsg'),sv=d.getElementById('briefsave'),colourWords=function(hex){if(!/^#[0-9a-f]{6}$/i.test(hex||''))return hex||'';var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16),M=Math.max(r,g,b)/255,m=Math.min(r,g,b)/255,l=(M+m)/2,df=M-m,s=df?df/(1-Math.abs(2*l-1)):0,h=0;if(df){h=M===r/255?((g/255-b/255)/df+(g<b?6:0)):M===g/255?((b/255-r/255)/df+2):((r/255-g/255)/df+4);h*=60}var nm=l<0.16?'Charcoal / near black':l>0.88?'Off-white':s<0.12?(l<0.45?'Dark grey':l<0.7?'Grey':'Light grey'):(h<18||h>=342?'Red':h<42?'Orange':h<65?'Yellow / gold':h<162?'Green':h<202?'Teal':h<255?'Blue':h<295?'Indigo':'Berry');var shade=s>=0.12?(l<0.32?'Dark ':l>0.68?'Light ':''):'';return (shade+nm).replace(/^./,function(c){return c.toUpperCase()})+' ('+hex+')'},go=function(){if(B.elements.botcheck.value)return;if(!valid(B)){bm.textContent='Please check the fields marked above.';return}
@@ -80,7 +72,6 @@ S=[['Your business',[['Business name',v('name')],['What you do',v('tagline')],['
 ['Size, level and price',[['Business size',w.size||'Not picked yet'],['Level',lv?lv.parentNode.textContent.trim():''],['Phone app',B.elements.app.checked?'Yes':'No'],['Add-ons',list(w.addons)],['Extras',list(w.extras)],['Design you picked',w.design?w.design.name:''],['Starting price',est.build?est.build+', nothing added for GST':''],['Upkeep',est.upkeep||'']]],
 ['Next',[['Keep with this',"Your logo and your own photos. We will ask for both."]]]],
 title='Project brief: '+v('name'),sub='Written up '+today()+' at the Studio Hull website',file=slug(v('name'))+'-project-brief';
-if(!ON){var g=save(file,title,sub,S);show(bm,'Your brief is saved.','Look in your downloads for '+g+'. You can open it, read it and print it. It has not been sent to us.',file,title,sub,S);return}
-bm.textContent='Sending...';sv.disabled=true;send({name:v('name'),email:v('email'),phone:v('phone'),message:words(title,sub,S)},title).then(function(){show(bm,'Thank you. Your brief has been sent.','Keep a copy for yourself.',file,title,sub,S)},function(){show(bm,'Your brief is written up.',FAIL,file,title,sub,S)}).then(function(){sv.disabled=false})};
+var g=save(file,title,sub,S);show(bm,'Your brief is saved.','Look in your downloads for '+g+'. You can open it, read it and print it. It has not been sent to us.',file,title,sub,S)};
 B.addEventListener('submit',function(e){e.preventDefault();go()});sv.addEventListener('click',go)}
 })();
