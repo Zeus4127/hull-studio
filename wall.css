@@ -172,3 +172,6 @@
 @media(max-width:400px){.home .ai-app .ai-tabs{gap:6px}.home .ai-app .ai-tabs button{padding:0 9px;letter-spacing:-.02em}}
 @media(max-width:350px){.home .ai-app .ai-tabs{flex-wrap:wrap}}
 @media(max-width:375px){.home .ai-app .ai-tabs{gap:4px}.home .ai-app .ai-tabs button{padding:0 7px}}
+/* four films: two rows of two that match in height, and one row of four on wide screens */
+@media(min-width:861px){.ww-i:nth-child(n){flex-basis:calc(var(--r)*33%)}}
+@media(min-width:1181px){.ww-h{flex:0 0 100%;flex-direction:row;align-items:flex-end;justify-content:space-between;padding:2px 0 0}.ww h2 em{display:inline}.ww-h .lead{margin-top:10px;max-width:none}.ww-i:nth-child(n){flex-basis:calc(var(--r)*15%)}.ww-t b{font-size:clamp(1.2rem,1.45vw,1.8rem)}}

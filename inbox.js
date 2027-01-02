@@ -31,7 +31,7 @@
     var list = at(tab);
     if (!list.some(function (x) { return x.id === open; })) open = list.length ? list[0].id : 0;
     root.innerHTML =
-      '<div class="ai-bar"><b>Action Inbox</b><span class="ai-tag">Try the owner Action Inbox — live preview, nothing sent</span><span class="ai-cost">Action Inbox preview · static hosting A$0/mo (live back end priced upfront)</span><button type="button" data-do="reset">Start again</button></div>' +
+      '<div class="ai-bar"><b>Action Inbox</b><span class="ai-tag">A demo of the owner Action Inbox: nothing is sent</span><span class="ai-cost">Demo only. Not available on customer sites yet</span><button type="button" data-do="reset">Start again</button></div>' +
       '<div class="ai-tabs" role="group" aria-label="Stage">' + STAGES.map(function (s, i) {
         return (i ? '<i aria-hidden="true">&rarr;</i>' : '') + '<button type="button" data-tab="' + s[0] + '" aria-pressed="' + (s[0] === tab) + '">' + s[1] + ' <em>' + at(s[0]).length + '</em></button>';
       }).join('') + '</div>' +

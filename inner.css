@@ -329,7 +329,7 @@
 /* v21 */
 .inr main .in-build h2,.inr main .in-build h2 em{font-size:clamp(2.1rem,3.3vw,3.7rem)}
 .inr .in-pk .pop .ticks li::before{border-color:#fff!important;background:none;color:#fff}
-.inr .ph img[src*="h-win"]{object-position:50% 68%}.inr .ph img[src*="h-phones"],.inr .ph img[src*="h-three"],.inr .ph img[src*="h-app"],.inr .ph img[src*="h-four"]{object-position:0 0}
+.inr .ph img[src*="h-win"]{object-position:50% 68%}.inr .ph img[src*="h-three"]{object-position:0 0}
 .inr .in-inc .pic img{object-position:50% 0}
 .inr .in-spec table{background:none}.inr main .in-spec{background:var(--g2)!important}
 .inr main .fh-h{font-size:clamp(2rem,3.2vw,3.2rem)}.inr main .fp-h{font-size:clamp(1.8rem,2.8vw,2.8rem)}.inr main .n-h{font-size:1.6rem}.inr main .fp-eye,.inr main .n-eye{font:600 1rem/1.3 Inter,sans-serif;letter-spacing:0;text-transform:none}.inr .fl-yr{text-transform:none!important}
@@ -526,3 +526,18 @@ html body.inr.p-projects main .ph img.bg{aspect-ratio:1400/941;height:auto!impor
 .inr .k-list.ex2>:nth-child(-n+2) img.site{height:auto!important;aspect-ratio:1366/740}
 .inr .k-item:has(img.site) em{top:8px;bottom:auto}
 }
+/* round 2: details that fold on phones and sit open on wider screens */
+.op-f>summary{list-style:none;cursor:default}.op-f>summary::-webkit-details-marker{display:none}
+@media(min-width:701px){.op-f>summary{pointer-events:none}}
+@media(max-width:700px){
+.op-f>summary{cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;min-height:48px}.op-f>summary h3,.op-f>summary .os{grid-column:1}.op-f>summary::after{content:"";grid-column:2;grid-row:1/span 2;width:10px;height:10px;margin-right:6px;border:solid #0d5068;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.op-f[open]>summary::after{transform:rotate(225deg)}.op-f>summary:focus-visible{outline:3px solid #f3c02f;outline-offset:2px}
+html body.inr.p-start #brief .note a{padding:0}html body.inr.p-start #brief .note{line-height:1.45;margin-top:0}html body.inr.p-start #brief>fieldset.b-lv{padding-bottom:10px}html body.inr.p-start .b-sum p{line-height:1.4}
+html body.inr.p-start .b-lv .row[aria-label="People in your business"]{display:grid!important;grid-template-columns:1fr 1fr;gap:0 10px}
+}
+.b-lv .b-own{margin:0 0 6px;font-size:16px;line-height:1.4;color:#33474f}.b-sum a{color:#0d5068;font-weight:600}
+@media(min-width:1000px){.inr.p-start .start #brief .b-lv>.b-own{margin-left:30%}}
+/* my own projects, pictured on a desk: fill the frame */
+@media(min-width:861px){html body.inr.p-service-apps main .ph img.bg{object-position:100% 50%}}
+@media(max-width:860px){html body.inr:is(.p-service-apps,.p-install) main .ph>picture,html body.inr:is(.p-service-apps,.p-install) main .ph img.bg{aspect-ratio:1080/728;object-fit:cover}
+html body.inr.p-work main .ph>picture,html body.inr.p-work main .ph img.bg{aspect-ratio:1700/746!important;height:auto!important;max-height:none!important;min-height:0!important}
+html body.inr.p-check .in-side .ph .sidepic{aspect-ratio:1700/746!important;height:auto!important;max-height:none!important;object-fit:cover!important}}

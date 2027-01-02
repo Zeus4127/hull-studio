@@ -1,5 +1,5 @@
 /* Studio Hull: 10-Second 3-Tap Instant Level Matcher (Packages & Price Builder)
-   Reads locked AUD prices from window.LV (levels.js). Exact half-payment floor+remainder.
+   Reads every price from window.LV (levels.js). Exact half-payment floor+remainder.
    Preserves keyboard focus across re-renders, syncs with Clear them, and restores card highlight on Back. */
 (function () {
   'use strict';
@@ -7,41 +7,35 @@
   if (!root || !LV) return;
 
   var KEY = 'sh_matcher_v1';
-  var DEFAULT_STATE = { size: 'Small', need: 'enquiries', goal: 'local' };
-  var SIZES = [
-    { id: 'Small', label: 'Small · tradie, cafe, single shop' },
-    { id: 'Medium', label: 'Medium · winery, clinic, motel' },
-    { id: 'Large', label: 'Large · multi-site, commercial' }
-  ];
+  var DEFAULT_STATE = { size: '2-5', need: 'enquiries', goal: 'local' };
+  var SIZES = LV.z.map(function (z) { return { id: z, label: LV.zn[z] }; });
   var NEEDS = [
     { id: 'refresh', lvl: 1, label: 'Refresh my current site' },
-    { id: 'enquiries', lvl: 2, label: 'Win more quotes & enquiries' },
-    { id: 'bookings', lvl: 3, label: 'Live bookings & self-editing' },
-    { id: 'tools', lvl: 4, label: 'Custom trade tool & job map' },
-    { id: 'flagship', lvl: 5, label: '4K film, 3D tour & phone app' }
+    { id: 'enquiries', lvl: 2, label: 'A new site, to win more enquiries' },
+    { id: 'bookings', lvl: 3, label: 'More pages and my own photos' },
+    { id: 'tools', lvl: 4, label: 'A tool made for my business' },
+    { id: 'flagship', lvl: 5, label: '4K film, 3D tour & an app (ask me)' }
   ];
   var GOALS = [
-    { id: 'fast', label: 'Fast launch, lowest upfront cost', minLvl: 1, extra: '' },
-    { id: 'local', label: 'Beat local competitors on clarity', minLvl: 2, extra: '' },
-    { id: 'exclusive', label: 'Lock design exclusive to my trade (+A$1,500)', minLvl: 2, extra: 'exclusive' },
-    { id: 'team', label: 'Private staff back end (+A$5,000)', minLvl: 3, extra: 'staff' }
+    { id: 'fast', label: 'Fast launch, lowest upfront cost', minLvl: 1 },
+    { id: 'local', label: 'Beat local competitors on clarity', minLvl: 2 }
   ];
   var REASONS = [
-    'Brings your current site up to date fast with a simple owner area — upgrade later for only the difference.',
-    'Built to turn phone visitors into steady quotes, with A$0 a month website hosting.',
-    'Adds your own photography, up to 15 pages, live booking, and the full Action Inbox owner console.',
-    'Adds tools made just for your business, such as a trade calculator or a map of finished jobs.',
-    'Complete flagship digital platform: 4K shoot integration, 3D walk-through, and companion phone app.'
+    'Brings your current site up to date. Move up later and pay only the difference.',
+    'A new design, built to load fast on phones. You choose from three designs of your own site.',
+    'Adds your own photos or film, and up to 15 pages.',
+    'Adds one tool made for your business, 2 to 3 simpler ones, and video.',
+    'Not for sale yet. I want one real 4K shoot and 3D scan to show you first. Ask me about it.'
   ];
 
   var state = { size: DEFAULT_STATE.size, need: DEFAULT_STATE.need, goal: DEFAULT_STATE.goal };
-  var hasSaved = false;
+  var hasSaved = false, moved = false;
   var builder = !!d.getElementById('lvSum');
 
   function A(n) { return 'A$' + Math.round(n).toLocaleString('en-AU'); }
 
   function loadState() {
-    hasSaved = false;
+    hasSaved = moved = false;
     state = { size: DEFAULT_STATE.size, need: DEFAULT_STATE.need, goal: DEFAULT_STATE.goal };
     try {
       var rawStr = localStorage.getItem(KEY);
@@ -50,6 +44,7 @@
       if (raw && typeof raw === 'object') {
         var valid = false;
         if (SIZES.some(function (x) { return x.id === raw.size; })) { state.size = raw.size; valid = true; }
+        else if (raw.size) { state.size = ''; moved = true; } /* an old size: ask again, never guess */
         if (NEEDS.some(function (x) { return x.id === raw.need; })) { state.need = raw.need; valid = true; }
         if (GOALS.some(function (x) { return x.id === raw.goal; })) { state.goal = raw.goal; valid = true; }
         hasSaved = valid;
@@ -66,13 +61,9 @@
     var needObj = NEEDS.filter(function (x) { return x.id === state.need; })[0] || NEEDS[1];
     var goalObj = GOALS.filter(function (x) { return x.id === state.goal; })[0] || GOALS[1];
     var lvl = Math.max(needObj.lvl, goalObj.minLvl);
-    var base = LV.b[state.size][lvl - 1];
-    var upkeep = LV.u[state.size][lvl - 1];
-    var extraCost = goalObj.extra === 'staff' ? 5000 : goalObj.extra === 'exclusive' ? 1500 : 0;
-    var total = base + extraCost;
-    var h1 = Math.floor(total / 2), h2 = total - h1;
-    var qs = 'level=' + lvl + '&size=' + encodeURIComponent(state.size) + (goalObj.extra ? '&more=' + goalObj.extra : '') + '&upkeep=no';
-    return { size: state.size, level: lvl, name: LV.n[lvl - 1], base: base, extra: goalObj.extra, extraCost: extraCost, total: total, h1: h1, h2: h2, upkeep: upkeep, qs: qs };
+    var sum = LV.sum(lvl, state.size, []), h1 = sum ? Math.floor(sum.n / 2) : 0;
+    var qs = 'level=' + lvl + (state.size ? '&size=' + state.size : '') + '&upkeep=no';
+    return { size: state.size, level: lvl, name: LV.n[lvl - 1], sum: sum, sale: LV.sale(lvl), h1: h1, h2: sum ? sum.n - h1 : 0, qs: qs };
   }
 
   function clearPackageHighlight() {
@@ -86,7 +77,7 @@
   function highlightPackageCard(res) {
     var cards = [].slice.call(d.querySelectorAll('.lvs .lv-g > .lv'));
     if (!cards.length) return;
-    var szBtn = d.querySelector('.lvs .lv-z button[data-z="' + res.size + '"]');
+    var szBtn = res.size && d.querySelector('.lvs .lv-z button[data-z="' + res.size + '"]');
     if (szBtn && szBtn.getAttribute('aria-pressed') !== 'true') szBtn.click();
     cards.forEach(function (card, i) {
       var on = (i + 1) === res.level;
@@ -122,7 +113,7 @@
 
   function applyToBuilder(res, openScope) {
     if (typeof window.SHApplyPick === 'function') {
-      window.SHApplyPick(res.size, res.level, res.extra ? [res.extra] : []);
+      window.SHApplyPick(res.size, res.level);
     } else {
       var szBtn = d.querySelector('.in-build .lv-z button[data-z="' + res.size + '"]');
       if (szBtn) szBtn.click();
@@ -140,11 +131,10 @@
 
   function render(focusSel) {
     var r = compute();
-    var extraTxt = r.extra === 'staff' ? ' + Staff back end (A$5,000)' : r.extra === 'exclusive' ? ' + Trade exclusivity (A$1,500)' : '';
     root.innerHTML =
       '<div class="mt-body">' +
         '<div class="mt-steps">' +
-          '<div><span class="mt-q-label">01 · Your business size</span><div class="mt-opts" role="group" aria-label="Business size">' +
+          '<div><span class="mt-q-label">01 · People in your business</span><div class="mt-opts" role="group" aria-label="Business size">' +
             SIZES.map(function (x) { return '<button type="button" data-mt-size="' + x.id + '" aria-pressed="' + (state.size === x.id) + '">' + x.label + '</button>'; }).join('') +
           '</div></div>' +
           '<div><span class="mt-q-label">02 · What you need most</span><div class="mt-opts" role="group" aria-label="What you need">' +
@@ -155,12 +145,14 @@
           '</div></div>' +
         '</div>' +
         '<aside class="mt-res" aria-live="polite">' +
-          '<span class="mt-kicker">Recommended match · ' + r.size + ' business</span>' +
+          '<span class="mt-kicker">Recommended match' + (r.size ? ' · ' + LV.zn[r.size] : '') + '</span>' +
           '<h3>Level ' + r.level + ' ' + r.name + '</h3>' +
-          '<p class="mt-price">From ' + A(r.total) + '</p>' +
-          '<p class="mt-sub">' + REASONS[r.level - 1] + (extraTxt ? ' Includes' + extraTxt + '.' : '') + '</p>' +
+          '<p class="mt-price">' + (!r.sale ? 'Ask me' : r.sum ? A(r.sum.n) : 'Pick your size') + '</p>' +
+          (r.sum ? '<p class="mt-soon"><b>' + LV.SOON + '</b> ' + LV.soon(r.level) + '. ' + LV.OFF + '</p>' : '') +
+          (moved ? '<p class="mt-sub"><b>The business sizes have changed. Please pick your number of staff again.</b></p>' : '') +
+          '<p class="mt-sub">' + REASONS[r.level - 1] + '</p>' +
           '<dl class="mt-split">' +
-            '<dt>Half to start / Half at launch</dt><dd>' + A(r.h1) + ' / ' + A(r.h2) + '</dd>' +
+            (r.sum ? '<dt>Half to start / Half at launch</dt><dd>' + A(r.h1) + ' / ' + A(r.h2) + '</dd>' : '') +
             '<dt>Static website hosting</dt><dd>A$0 / mo</dd>' +
             '<dt>Upgrade later</dt><dd>Pay only the difference</dd>' +
           '</dl>' +
@@ -168,6 +160,8 @@
             (builder
               ? '<button type="button" class="btn" data-mt-apply="1">Apply to Price Builder</button>' +
                 '<button type="button" class="mt-sec-btn" data-mt-scope="1">Apply &amp; Preview A4 Scope</button>'
+              : !r.sale ? '<a class="btn" href="contact.html">Ask me</a>' +
+                '<button type="button" class="mt-sec-btn" data-mt-jump="1">Highlight Level ' + r.level + ' below</button>'
               : '<a class="btn" data-mt-go="1" href="price-builder.html?' + r.qs + '">Open in Price Builder &amp; A4 Scope &rarr;</a>' +
                 '<button type="button" class="mt-sec-btn" data-mt-jump="1">Highlight Level ' + r.level + ' below</button>') +
           '</div>' +
@@ -186,6 +180,7 @@
     if (!b) return;
     if (b.dataset.mtSize) {
       state.size = b.dataset.mtSize;
+      moved = false;
       saveState();
       render('[data-mt-size="' + state.size + '"]');
       if (!builder) { highlightPackageCard(compute()); revealCard(compute(), false, true); }
@@ -218,7 +213,7 @@
   });
 
   d.addEventListener('sh:reset', function () {
-    hasSaved = false;
+    hasSaved = moved = false;
     state = { size: DEFAULT_STATE.size, need: DEFAULT_STATE.need, goal: DEFAULT_STATE.goal };
     render();
     if (!builder) clearPackageHighlight();

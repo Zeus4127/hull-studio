@@ -1,5 +1,5 @@
 /* Studio Hull forms.
-   Nothing here is ever sent: visitors save or copy their answers. Enquiries to us go through the Google Forms link on the page. */
+   Nothing here is ever sent: visitors save or copy their answers. Enquiries go to Studio Hull through the Google Forms link on the page. */
 (function(){var d=document,f=d.getElementById('quote'),B=d.getElementById('brief');
 
 /* ---------- a small PDF writer: A4, Helvetica, selectable text ---------- */
@@ -51,7 +51,7 @@ b.className='kept';b.tabIndex=-1;h.textContent=head;n.textContent=note;p.textCon
 [['Save as a PDF',function(x){var g=save(file,title,sub,S);x.textContent='Saved';n.textContent=note+' Saved to your downloads as '+g+'.'}],
 ['Copy it',function(x){var no=function(){var g=getSelection(),q=d.createRange();q.selectNodeContents(p);g.removeAllRanges();g.addRange(q);x.textContent='Selected, now copy'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){x.textContent='Copied'},no);else no()}]].forEach(function(z,i){var x=d.createElement('button');x.type='button';x.className=i?'btn ghost':'btn';x.textContent=z[0];x.addEventListener('click',function(){z[1](x)});r.appendChild(x)});
 b.append(h,n,r,p);m.textContent='';m.appendChild(b);b.focus()}
-var NOT='It has not been sent to us. Save it or copy it to keep it.';
+var NOT='It has not been sent to me. Save it or copy it to keep it.';
 
 /* ---------- contact, and the website check ---------- */
 if(f)new URLSearchParams(location.search).forEach(function(v,k){if(k!=='botcheck'&&f.elements[k])f.elements[k].value=v});
@@ -69,9 +69,9 @@ S=[['Your business',[['Business name',v('name')],['What you do',v('tagline')],['
 ['How customers reach you',[['Phone',v('phone')],['Email',v('email')],['Website',v('domain')]]],
 ['Your colours',[['Main colour',colourWords(v('primary'))],['Highlight colour',colourWords(v('accent'))]]],
 ['Services, work and locations',[['Services',v('services')],['Past projects',v('projects')],['Branches or yards',v('branches')]]],
-['Size, level and price',[['Business size',w.size||'Not picked yet'],['Level',lv?lv.parentNode.textContent.trim():''],['Phone app',B.elements.app.checked?'Yes':'No'],['Add-ons',list(w.addons)],['Extras',list(w.extras)],['Design you picked',w.design?w.design.name:''],['Starting price',est.build?est.build+', nothing added for GST':''],['Upkeep',est.upkeep||'']]],
-['Next',[['Keep with this',"Your logo and your own photos. We will ask for both."]]]],
+['Size, level and price',[['People in the business',w.size||'Not picked yet'],['Level',lv?lv.parentNode.textContent.trim():'Not picked yet'],['Add-ons',list(w.addons)],['Design you picked',w.design?w.design.name:''],['Price',w.ask?'Ask me: Level 5 is not for sale yet':est.build?est.build+', nothing added for GST':''],['Still being built, no charge',w.soon||''],['Upkeep',est.upkeep||'']]],
+['Next',[['Keep with this',"Your logo and your own photos. I will ask for both."]]]],
 title='Project brief: '+v('name'),sub='Written up '+today()+' at the Studio Hull website',file=slug(v('name'))+'-project-brief';
-var g=save(file,title,sub,S);show(bm,'Your brief is saved.','Look in your downloads for '+g+'. You can open it, read it and print it. It has not been sent to us.',file,title,sub,S)};
+var g=save(file,title,sub,S);show(bm,'Your brief is saved.','Look in your downloads for '+g+'. You can open it, read it and print it. It has not been sent to me.',file,title,sub,S)};
 B.addEventListener('submit',function(e){e.preventDefault();go()});sv.addEventListener('click',go)}
 })();
